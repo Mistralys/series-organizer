@@ -9,7 +9,7 @@
 3. `Directory.GetFiles(SelectedFolder, "*", SearchOption.AllDirectories)` enumerates all files recursively.
 4. Each file's extension is checked against `Program.VideoExtensions`; non-video files are skipped.
 5. The filename (without extension) is normalized: dots replaced with spaces, lowercased.
-6. The normalized string is searched for each alias in `SeriesRegistry.Series[n].AliasList` using word-boundary-aware `IndexOf`. **First match wins** — the outer series loop and inner alias loop both `break` on the first hit.
+6. The normalized string is searched for each alias in `SeriesRegistry.Series[n].AliasList` using word-boundary-aware `IndexOf` with forward scanning — if the first substring match fails the boundary check, the search advances and tries the next occurrence. **First match wins** — the outer series loop and inner alias loop both `break` on the first hit.
    - **No match** → file path added to `Main.unrecognized`.
 7. All matched aliases are stripped from the search string using the same word-boundary-aware scan as detection (only occurrences bounded by spaces or string edges are removed). Year numbers in the range `(currentYear − 20)` to `currentYear` are also stripped.
 8. Remaining tokens are split on spaces. Each token is matched against the regex:
@@ -40,7 +40,7 @@
 
 1. User clicks **Manage Series** → `new Series(this)` shown as non-modal.
 2. `Series` form loads `SeriesRegistry.GetInstance().Series` into its ObjectListView.
-3. **Add:** User types a canonical name and optional alias string → clicks Add (or presses Enter) → input is validated for reserved delimiters (`|`, `;`) and checked case-insensitively against existing series names; a duplicate name shows a `MessageBox` warning and aborts the add → `registry.Add(name, alias)` → `registry.Save()` → list refreshes.
+3. **Add:** User types a canonical name and optional alias string → clicks Add (or presses Enter) → input is validated for reserved delimiters (`|`, `;`) and checked case-insensitively against existing series names, and checked for alias conflicts against all existing entries' aliases; a duplicate name or alias conflict shows a `MessageBox` warning and aborts the add → `registry.Add(name, alias)` → `registry.Save()` → list refreshes.
 4. **Delete:** User selects rows → clicks Delete Selected → `SeriesList.RemoveObjects(toDelete)` → `registry.Remove(toDelete)` → `registry.Save()` — deletions are persisted immediately.
 5. On `Series` form close → `mainScreen.Handle_KnownSeriesChanged()` → `ResetCollection()` + `Scan()`.
 

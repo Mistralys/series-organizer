@@ -159,8 +159,8 @@ namespace SeriesOrganizer
 
                     foreach (KnownSeries item in registry.Series) {
                         foreach (string alias in item.AliasList) {
-                            int pos = search.IndexOf(alias);
-                            if (pos >= 0)
+                            int pos = 0;
+                            while ((pos = search.IndexOf(alias, pos)) >= 0)
                             {
                                 bool startOk = pos == 0 || search[pos - 1] == ' ';
                                 bool endOk = (pos + alias.Length) == search.Length || search[pos + alias.Length] == ' ';
@@ -169,7 +169,9 @@ namespace SeriesOrganizer
                                     found = item;
                                     break;
                                 }
+                                pos += alias.Length;
                             }
+                            if (found != null) break;
                         }
                         if (found != null) break;
                     }

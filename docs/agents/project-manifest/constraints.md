@@ -15,7 +15,7 @@
 - The registry is loaded once at startup from `Settings.Default.series_names` and kept in memory for the lifetime of the application.
 - `Save()` must be called explicitly after every mutation (`Add`, `Remove`). There is no automatic dirty-tracking.
 - On startup, the constructor re-serializes the loaded entries (via a private `Serialize()` helper shared with `Save()`) and compares the result to the stored string. If they differ — indicating corrupted data such as embedded delimiters, missing separators, or format drift — `Save()` is called immediately to persist the normalized data. Entries whose name is empty after parsing are silently dropped. A malformed entry with no `;` separator is tolerated (alias defaults to empty string) rather than throwing an index-out-of-range exception.
-- The `Series` form rejects adding a series whose name matches an existing entry case-insensitively, showing a `MessageBox` warning. This prevents duplicate entries that would otherwise be silently shadowed by the first-match-wins scan logic.
+- The `Series` form rejects adding a series whose name matches an existing entry case-insensitively, showing a `MessageBox` warning. It also rejects entries whose effective alias (explicit alias or lowercased name) matches any alias of an existing entry case-insensitively, preventing ambiguous first-match-wins scan results. This prevents duplicate entries that would otherwise be silently shadowed by the first-match-wins scan logic.
 
 ## Settings Persistence Format
 
@@ -35,7 +35,7 @@
   - `SxxExx` — e.g., `S01E03`
   - `XYY` (3-digit) — e.g., `103` → season 1, episode 03
 - Only the **first** matching token per file is used as the season/episode identifier. All other tokens (both before and after the match) are collected into `Episode.TrailingParts`.
-- Alias matching uses `IndexOf` with **word-boundary enforcement**: the character immediately before the match must be a space or the start of the string, and the character immediately after the match must be a space or the end of the string. This prevents short aliases (e.g., `"the"`) from matching as substrings of longer words (e.g., `"mother"`).
+- Alias matching uses `IndexOf` with **word-boundary enforcement** and **forward scanning**: if the first substring occurrence is not word-boundary-aligned, the search advances past it and continues looking for later occurrences. The character immediately before the match must be a space or the start of the string, and the character immediately after the match must be a space or the end of the string. This prevents short aliases (e.g., `"the"`) from matching as substrings of longer words (e.g., `"mother"`).
 - Alias **stripping** (after a series is matched) is also word-boundary-aware, mirroring the detection logic: only alias occurrences bounded by spaces or string edges are removed from the search string. Plain substring removal (`String.Replace`) is not used, to avoid corrupting the remaining season/episode tokens.
 
 ## Organize Behavior

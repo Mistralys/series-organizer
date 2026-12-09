@@ -60,6 +60,21 @@ namespace SeriesOrganizer
                 return;
             }
 
+            // Mirrors the KnownSeries.Aliases fallback: explicit alias, else lowercased name.
+            var effectiveAlias = alias.Length > 0 ? alias : name.ToLower();
+            var conflicting = registry.Series.FirstOrDefault(s =>
+                s.AliasList.Any(a => a.Equals(effectiveAlias, StringComparison.OrdinalIgnoreCase)));
+
+            if (conflicting != null)
+            {
+                MessageBox.Show(
+                    string.Format("The alias \"{0}\" conflicts with existing series \"{1}\".", effectiveAlias, conflicting.Name),
+                    "Alias Conflict",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
             registry.Add(name, alias);
             registry.Save();
 

@@ -1,8 +1,14 @@
 # Plan
 
 ## Plan Audit Cycles
-- Audits: 1 — Plan Auditor v1.7.0
-- Architectural Reviews: none — Plan Architect Reviewer v2.2.0
+- Audits: 1 — Plan Auditor v1.11.0
+- Architectural Reviews: none — Plan Architect Reviewer v2.3.4
+
+## Prior Project Context
+
+- The ledger holds no prior projects and no repository-scoped insights for `series-organizer` (`total_projects: 0`; `ledger_search_insights` returned nothing). The global insights returned concern unrelated stacks and did not inform this plan. The two earlier plans in `docs/agents/plans/` (`2026-08-26-manifest-audit-bugfixes` and `2026-08-26-manifest-audit-bugfixes-rework-1`) are the lineage; `rework-1/synthesis.md` is the source of this plan's items.
+- Strategic vision: short-term is unset, mid-term is "make the app cross-platform", long-term is "keep the app functional on all platforms". Both fixes are platform-neutral string and validation logic that stay valid when the app is ported, so they do not conflict with that direction.
+- Freshness: this plan was refreshed on 2026-12-09. The code and manifest were re-verified against the working tree, and the plan had not been executed at that point. Line references were corrected, and the `Structural Improvements`, `Deferred Items` and `Prior Project Context` sections were added.
 
 ## Summary
 
@@ -13,9 +19,10 @@ This rework plan addresses two actionable code insights from the [prior synthesi
 Series Organizer is a fat-form WinForms application with a singleton `SeriesRegistry` that holds `KnownSeries` entries. Each entry has a `Name` and an `Aliases` string (defaulting to `Name.ToLower()` when empty). The `Main.Scan()` method iterates all video files and attempts to match each against registry entries by searching for aliases in the lowercased filename — first-match-wins. The `Series` form validates user input before adding entries to the registry.
 
 Key files:
-- `SeriesOrganizer/Main.cs` — scan/detection/stripping logic
-- `SeriesOrganizer/Series.cs` — add-series validation
-- `SeriesOrganizer/KnownSeries.cs` — alias resolution (`Aliases`, `AliasList`)
+- `SeriesOrganizer/Main.cs` — scan/detection/stripping logic (`Scan()`; detection loop at L160–L175, stripping loop at L185–L201)
+- `SeriesOrganizer/Series.cs` — add-series validation (`Add()`)
+- `SeriesOrganizer/KnownSeries.cs` — alias resolution (`Aliases` L27–L35, `AliasList` L37–L41)
+- `SeriesOrganizer/SeriesRegistry.cs` — `Add(name, alias)` (L40), reached only after `Series.Add()` validation passes
 
 ## Approach / Architecture
 
@@ -40,8 +47,16 @@ Both fixes are inline edits within existing methods, consistent with the fat-for
 
 ## Pattern Alignment
 
-- **Word-boundary `IndexOf` + `while` forward scan** — follows the pattern established by the stripping loop in `SeriesOrganizer/Main.cs` (L185–L199). The detection loop currently departs from this pattern; this plan aligns it.
-- **Validation-then-MessageBox-then-return** — follows the guard pattern established in `Series.Add()` for delimiter validation (L38–L45) and name duplicate check (L54–L62). The new alias collision check uses the same structure.
+- **Word-boundary `IndexOf` + `while` forward scan** — follows the pattern established by the stripping loop in `SeriesOrganizer/Main.cs` (L185–L201). The detection loop currently departs from this pattern; this plan aligns it.
+- **Validation-then-MessageBox-then-return** — follows the guard pattern established in `Series.Add()` for delimiter validation (L43–L51) and name duplicate check (L53–L61). The new alias collision check uses the same structure.
+
+## Structural Improvements
+
+| Structure | Observation | Decision | Reason |
+|-----------|-------------|----------|--------|
+| `SeriesOrganizer/Main.cs` detection and stripping loops | Both loops repeat the word-boundary predicate (`startOk`/`endOk`) and the forward `IndexOf` scan. A shared helper such as `FindAliasAtBoundary(string search, string alias, int start)` would remove the duplication. | Rejected | `Scan()` is a long method in a fat form. Extracting a helper there is a broader refactor than the two-line bug fix this plan funds. The stripping loop mutates `search` mid-scan, so a helper would need a different contract for each caller. Step 1 aligns the two loops structurally so that a later extraction is mechanical. |
+| `SeriesOrganizer/Series.cs` `Add()` | The "effective alias" rule (explicit alias, else `Name.ToLower()`) is duplicated from `KnownSeries.Aliases`. | Rejected | Reusing it would mean constructing a throwaway `KnownSeries`, or exposing a static helper on `KnownSeries`. That adds public API surface (and an `api-surface.md` change) for one call site. The plan documents the mirroring in Step 2's notes instead. |
+| `SeriesOrganizer/Series.cs` `Add()` | The validation guards are inline and growing (delimiter, name, alias). | Rejected | At three guards they are still readable. Extracting a `Validate()` method belongs with a future plan that adds a fourth rule or a test project. |
 
 ## Detailed Steps
 
@@ -49,7 +64,7 @@ Both fixes are inline edits within existing methods, consistent with the fat-for
 
 **File:** `SeriesOrganizer/Main.cs`
 
-Replace the detection block (L163–L177) that uses a single `IndexOf` call with a `while` loop that scans forward through all occurrences, breaking on the first boundary-aligned match.
+Replace the detection block (L160–L175) that uses a single `IndexOf` call with a `while` loop that scans forward through all occurrences, breaking on the first boundary-aligned match.
 
 **Current code (detection block):**
 ```csharp
@@ -104,7 +119,7 @@ foreach (KnownSeries item in registry.Series) {
 
 **File:** `SeriesOrganizer/Series.cs`
 
-After the existing name-duplicate check (L54–L62), add an alias collision check.
+After the existing name-duplicate check (L53–L61), before `registry.Add(name, alias)` (L63), add an alias collision check.
 
 **Insert after the name-duplicate guard block:**
 ```csharp
@@ -126,7 +141,7 @@ if (conflicting != null)
 **Notes:**
 - `effectiveAlias` mirrors the `KnownSeries.Aliases` getter logic: use the explicit alias if provided, otherwise fall back to `name.ToLower()`.
 - `FirstOrDefault` + `Any` + `OrdinalIgnoreCase` checks all existing entries' alias lists for an exact case-insensitive match.
-- `System.Linq` is already imported in `Series.cs` (L5).
+- `System.Linq` is already imported in `Series.cs` (L7).
 - The error message names both the conflicting alias and the existing series to help the user understand the conflict.
 
 ### Step 3 — Update project manifest
@@ -198,6 +213,13 @@ No test project exists. Verification is by code inspection — confirm the modif
 
 - `docs/agents/project-manifest/constraints.md` — update Series Registry section (alias collision) and Episode Recognition section (forward-scanning detection)
 - `docs/agents/project-manifest/data-flows.md` — update § 1 step 6 (forward scanning) and § 3 step 3 (alias collision validation)
+
+## Deferred Items
+
+| # | Deferred Item | Origin | Reason Deferred | Notes |
+|---|---------------|--------|-----------------|-------|
+| 1 | Create a test project covering `Main.Scan()` detection and `Series.Add()` validation | `AGENTS.md` §4 ("New feature requires tests") | The solution has no test infrastructure, and the classes under change are tightly coupled to WinForms and `Settings.Default`. A seam would be needed first, which exceeds this plan's blast radius. | Reconsider if the cross-platform mid-term goal makes the scan logic worth extracting into a testable class. |
+| 2 | Align detection `IndexOf` to `StringComparison.OrdinalIgnoreCase` (or lowercase aliases on entry) | Audit finding 1 (`audit.md`) | Changes scan comparison semantics, so it is a separate concern. | This would also remove the case-sensitivity mismatch accepted in the Rationale. |
 
 ## Risks & Mitigations
 
