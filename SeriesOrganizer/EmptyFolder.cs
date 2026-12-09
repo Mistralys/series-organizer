@@ -11,9 +11,12 @@ namespace SeriesOrganizer
     {
         private string path;
 
-        public EmptyFolder(string path)
+        private string rootPath;
+
+        public EmptyFolder(string path, string rootPath)
         {
             this.path = path;
+            this.rootPath = rootPath;
         }
 
         public string Name
@@ -24,9 +27,28 @@ namespace SeriesOrganizer
             }
         }
 
+        public string RelativePath
+        {
+            get
+            {
+                if (path.StartsWith(rootPath, StringComparison.OrdinalIgnoreCase))
+                {
+                    return path.Substring(rootPath.Length).TrimStart('\\');
+                }
+                return Name;
+            }
+        }
+
         public void Delete()
         {
-            Directory.Delete(path, true);
+            try
+            {
+                Directory.Delete(path, true);
+            }
+            catch (DirectoryNotFoundException)
+            {
+                // Already deleted as part of a parent folder's recursive delete.
+            }
         }
     }
 }

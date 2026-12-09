@@ -32,7 +32,7 @@ namespace SeriesOrganizer
 
             folder = Settings.Default.last_root_folder;
 
-            CheckFolders(folder, true);
+            CheckFolders(folder);
 
             ListFolders.SetObjects(emptyFolders);
 
@@ -52,7 +52,7 @@ namespace SeriesOrganizer
             }
         }
 
-        private void CheckFolders(string rootFolder, bool isRoot=false)
+        private void CheckFolders(string rootFolder)
         {
             string[] entries = Directory.GetDirectories(rootFolder);
 
@@ -66,7 +66,7 @@ namespace SeriesOrganizer
 
                 if (subvideos.Count == 0)
                 {
-                    emptyFolders.Add(new EmptyFolder(sub));
+                    emptyFolders.Add(new EmptyFolder(sub, folder));
                 }
             }
         }
@@ -75,7 +75,7 @@ namespace SeriesOrganizer
         {
             var result = new List<string>();
 
-            var files = Directory.GetFiles(folder, "*");
+            var files = Directory.GetFiles(folder, "*", SearchOption.AllDirectories);
 
             foreach (string file in files)
             {

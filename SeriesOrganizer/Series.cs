@@ -40,6 +40,26 @@ namespace SeriesOrganizer
                 return;
             }
 
+            if (name.Contains("|") || name.Contains(";") || alias.Contains("|") || alias.Contains(";"))
+            {
+                MessageBox.Show(
+                    "Series names and aliases cannot contain the characters | or ; as these are used internally as delimiters.",
+                    "Invalid Input",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (registry.Series.Any(s => s.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
+            {
+                MessageBox.Show(
+                    string.Format("A series named \"{0}\" already exists.", name),
+                    "Duplicate Series",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
             registry.Add(name, alias);
             registry.Save();
 
@@ -101,6 +121,7 @@ namespace SeriesOrganizer
             SeriesList.RemoveObjects(toDelete);
 
             registry.Remove(toDelete);
+            registry.Save();
         }
 
         private void FieldAlias_KeyUp(object sender, KeyEventArgs e)

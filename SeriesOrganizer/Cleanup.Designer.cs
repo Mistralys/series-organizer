@@ -76,8 +76,8 @@
             // 
             // ColName
             // 
-            this.ColName.AspectName = "Name";
-            this.ColName.Text = "Folder name";
+            this.ColName.AspectName = "RelativePath";
+            this.ColName.Text = "Folder path";
             this.ColName.Width = 462;
             // 
             // flowLayoutPanel1

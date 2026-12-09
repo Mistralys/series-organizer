@@ -20,7 +20,20 @@ namespace SeriesOrganizer
             var parts = stored.Split('|');
             foreach (string part in parts) {
                 var tokens = part.Split(';');
-                Add(tokens[0], tokens[1]);
+                var name = tokens[0];
+                var alias = tokens.Length > 1 ? tokens[1] : "";
+
+                if (name.Length > 0)
+                {
+                    Add(name, alias);
+                }
+            }
+
+            // Detect and repair pre-existing entries corrupted by embedded delimiters or missing separators.
+            var rebuilt = Serialize();
+            if (rebuilt != stored)
+            {
+                Save();
             }
         }
 
@@ -48,13 +61,18 @@ namespace SeriesOrganizer
 
         public void Save()
         {
+            Settings.Default.series_names = Serialize();
+            Settings.Default.Save();
+        }
+
+        private string Serialize()
+        {
             var items = new List<string>();
             foreach (var item in series) {
                 items.Add(string.Format("{0};{1}", item.Name, item.Aliases));
             }
 
-            Settings.Default.series_names = string.Join("|", items.ToArray());
-            Settings.Default.Save();
+            return string.Join("|", items.ToArray());
         }
 
         public void Remove(List<KnownSeries> toDelete)

@@ -159,10 +159,19 @@ namespace SeriesOrganizer
 
                     foreach (KnownSeries item in registry.Series) {
                         foreach (string alias in item.AliasList) {
-                            if (search.IndexOf(alias) >= 0) {
-                                found = item;
+                            int pos = search.IndexOf(alias);
+                            if (pos >= 0)
+                            {
+                                bool startOk = pos == 0 || search[pos - 1] == ' ';
+                                bool endOk = (pos + alias.Length) == search.Length || search[pos + alias.Length] == ' ';
+                                if (startOk && endOk)
+                                {
+                                    found = item;
+                                    break;
+                                }
                             }
                         }
+                        if (found != null) break;
                     }
 
                     if (found==null)
@@ -175,7 +184,20 @@ namespace SeriesOrganizer
                     // strip the name from the string, we already know that
                     foreach (string alias in found.AliasList)
                     {
-                        search = search.Replace(alias, "");
+                        int pos = 0;
+                        while ((pos = search.IndexOf(alias, pos)) >= 0)
+                        {
+                            bool startOk = pos == 0 || search[pos - 1] == ' ';
+                            bool endOk = (pos + alias.Length) == search.Length || search[pos + alias.Length] == ' ';
+                            if (startOk && endOk)
+                            {
+                                search = search.Remove(pos, alias.Length);
+                            }
+                            else
+                            {
+                                pos += alias.Length;
+                            }
+                        }
                     }
 
                     // remove any year numbers that may be present
