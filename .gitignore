@@ -3,6 +3,19 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
 
+# AI Insights Ledger Temporary Files
+/docs/agents/**/work/
+/docs/agents/**/work.md
+/docs/agents/implementation-history/**/research-brief.md
+/docs/agents/**/audit.md
+/docs/agents/**/design-review.md
+/docs/agents/**/dependency-analysis.md
+/docs/agents/**/pipeline-configuration.md
+/docs/agents/**/work-packages-draft.md
+/docs/agents/**/.orchestrator-run.json
+/docs/agents/**/insights.jsonl
+/docs/agents/insights/*.jsonl
+
 # User-specific files
 *.rsuser
 *.suo
