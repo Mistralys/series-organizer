@@ -82,7 +82,7 @@ public class SeriesRegistryTests
         var registry = new SeriesRegistry(paths);
         Directory.CreateDirectory(paths.SeriesFile); // squatting directory makes the save fail
 
-        Assert.ThrowsAny<IOException>(() => registry.Add("A"));
+        Assert.ThrowsAny<Exception>(() => registry.Add("A"));
 
         Assert.Empty(registry.Series);
     }

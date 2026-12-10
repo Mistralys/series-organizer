@@ -122,7 +122,10 @@ public class CopyViewModelTests
             return new CopyResult(CopyIssueCode.None, 0, 0, 0, Array.Empty<CopyError>());
         });
 
-        await h.ViewModel.CopyCommand.ExecuteAsync(null);
+        // Blocking keeps the calling thread occupied, so the pool cannot hand it the copy work.
+#pragma warning disable xUnit1031
+        h.ViewModel.CopyCommand.ExecuteAsync(null).GetAwaiter().GetResult();
+#pragma warning restore xUnit1031
 
         Assert.NotEqual(-1, copyThread);
         Assert.NotEqual(callerThread, copyThread);

@@ -73,6 +73,12 @@ public class WindowsSmokeTests
         await h.ViewModel.InitializeAsync();
         Avalonia.Threading.Dispatcher.UIThread.RunJobs();
 
+        for (var attempt = 0; attempt < 50 && !window.FindControl<Button>("DeleteAllButton")!.IsEffectivelyEnabled; attempt++)
+        {
+            await Task.Delay(20);
+            Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        }
+
         Assert.Equal("Clean up empty folders", window.Title);
         Assert.Equal("Delete all", window.FindControl<Button>("DeleteAllButton")!.Content);
         Assert.Equal("Cancel", window.FindControl<Button>("CancelButton")!.Content);
