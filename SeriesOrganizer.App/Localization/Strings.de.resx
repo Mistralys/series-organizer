@@ -149,4 +149,16 @@ Alle aufgeführten Ordner trotzdem löschen?</value></data>
   <data name="Settings_SaveFailed" xml:space="preserve"><value>Die Einstellungen konnten nicht gespeichert werden. Die Änderung gilt, bis die Anwendung geschlossen wird.</value></data>
   <data name="Settings_FileUnreadable" xml:space="preserve"><value>Die Einstellungsdatei konnte nicht gelesen werden, daher werden die Standardeinstellungen verwendet.</value></data>
   <data name="Settings_Close" xml:space="preserve"><value>Schließen</value></data>
+  <data name="Menu_Setup" xml:space="preserve"><value>Einrichtung</value></data>
+  <data name="Menu_Setup_Register" xml:space="preserve"><value>Zum Anwendungsmenü hinzufügen</value></data>
+  <data name="Menu_Setup_Unregister" xml:space="preserve"><value>Aus dem Anwendungsmenü entfernen</value></data>
+  <data name="Setup_Title" xml:space="preserve"><value>Einrichtung</value></data>
+  <data name="Setup_Registered" xml:space="preserve"><value>Series Organizer wurde zum Anwendungsmenü hinzugefügt. Dort danach suchen und an die Leiste oder das Dock anheften.
+
+Starter: {0}
+
+Wird die Anwendung verschoben, diesen Menüpunkt erneut verwenden, um den Starter zu aktualisieren.</value></data>
+  <data name="Setup_RegisterFailed" xml:space="preserve"><value>Der Starter konnte nicht erstellt werden: {0}</value></data>
+  <data name="Setup_Unregistered" xml:space="preserve"><value>Series Organizer wurde aus dem Anwendungsmenü entfernt.</value></data>
+  <data name="Setup_UnregisterFailed" xml:space="preserve"><value>Der Starter konnte nicht entfernt werden: {0}</value></data>
 </root>

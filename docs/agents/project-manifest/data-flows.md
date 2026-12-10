@@ -4,7 +4,7 @@ Paths through the system, from user action to disk. All long-running work runs o
 
 ## 1. Start-up
 
-`Program.Main` → `App.OnFrameworkInitializationCompleted` → `AppServices.Create` (loads `settings.json` through `SettingsStore` and `series.json` through `SeriesRegistry`, creates the `LocalizationService`, which resolves the language from the setting, then the OS language, then English, over the `Strings.resx`, `Strings.de.resx` and `Strings.fr.resx` catalogs listed in `LanguageCatalog`) → `ThemeService.ApplyFromSettings` → secondary windows registered with `AvaloniaWindowService` → `MainWindow` created with a `MainViewModel`. When the main window opens, `MainViewModel.InitializeAsync` shows one warning dialog if either file loaded as corrupt or unreadable.
+`Program.Main` takes the single-instance lock (`instance.lock` in the config directory); if another instance holds it, `SingleInstanceGuard.NotifyExisting` asks that instance to show its window over a named pipe and this process exits. Otherwise → `App.OnFrameworkInitializationCompleted` → `AppServices.Create` (loads `settings.json` through `SettingsStore` and `series.json` through `SeriesRegistry`, creates the `LocalizationService`, which resolves the language from the setting, then the OS language, then English, over the `Strings.resx`, `Strings.de.resx` and `Strings.fr.resx` catalogs listed in `LanguageCatalog`) → `ThemeService.ApplyFromSettings` → secondary windows registered with `AvaloniaWindowService` → `MainWindow` created with a `MainViewModel`, then the guard starts listening; each activation request posts `WindowHost.BringToFront` to the UI thread. When the main window opens, `MainViewModel.InitializeAsync` shows one warning dialog if either file loaded as corrupt or unreadable.
 
 ## 2. Scan
 
@@ -66,3 +66,11 @@ The exported file has the same format as `series.json`, so an export can also be
 2. On a language change the option labels and the status line are re-evaluated in place; the option instances and the selection are kept and no language, theme or save call is repeated.
 3. The protected-extension text starts as the stored list, or the defaults when none is stored. Apply parses it with `ExtensionListParser`: invalid tokens are reported by name and nothing is saved; an empty list needs a confirmation (Cancel is the default); a list equal to `MediaExtensions.DefaultProtectedExtensions` as a set is stored as null; otherwise the normalised list is stored. A failed save keeps the new list in memory for the session.
 4. Reset stores null and restores the defaults text. The next Cleanup search (flow 6) uses the stored list.
+
+## 10. Desktop registration (Setup menu, Linux only)
+
+The Setup menu (`Menu_Setup`) is part of the single `NativeMenu` and is visible only when `IDesktopIntegration.IsSupported` (`MainViewModel.ShowSetupMenu`): Linux, not Flatpak or Snap, not started through the `dotnet` host.
+
+1. "Add to Application Menu" (`RegisterAppCommand`, enabled when not busy and supported) calls `Register()`: the embedded 256 px icon is copied to `{XDG data home}/icons/hicolor/256x256/apps/series-organizer.png`, then `{XDG data home}/applications/series-organizer.desktop` is written with `Exec` and `Path` pointing at the current executable (the `APPIMAGE` file when running as an AppImage) and an absolute `Icon`. Both files are written atomically; nothing needs elevated rights.
+2. A dialog reports the launcher path and tells the user to find the app in the application menu and pin it, or reports the error text. Running the item again rewrites the entry, which is how a moved application is repaired.
+3. "Remove from Application Menu" (`UnregisterAppCommand`, enabled only while the entry exists) deletes both files and reports the outcome.

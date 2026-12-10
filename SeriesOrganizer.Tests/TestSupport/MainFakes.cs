@@ -95,6 +95,44 @@ internal sealed class FakeWindowService : IWindowService
     }
 }
 
+internal sealed class FakeDesktopIntegration(bool isSupported = true, bool isRegistered = false) : IDesktopIntegration
+{
+    public bool IsSupported { get; } = isSupported;
+
+    public bool IsRegistered { get; private set; } = isRegistered;
+
+    public int RegisterCalls { get; private set; }
+
+    public int UnregisterCalls { get; private set; }
+
+    /// <summary>When set, Register and Unregister fail with this text.</summary>
+    public string? FailWith { get; set; }
+
+    public DesktopRegistrationResult Register()
+    {
+        RegisterCalls++;
+        if (FailWith is not null)
+        {
+            return new DesktopRegistrationResult(false, "/entry.desktop", FailWith);
+        }
+
+        IsRegistered = true;
+        return new DesktopRegistrationResult(true, "/entry.desktop");
+    }
+
+    public DesktopRegistrationResult Unregister()
+    {
+        UnregisterCalls++;
+        if (FailWith is not null)
+        {
+            return new DesktopRegistrationResult(false, "/entry.desktop", FailWith);
+        }
+
+        IsRegistered = false;
+        return new DesktopRegistrationResult(true, "/entry.desktop");
+    }
+}
+
 internal sealed class FakePlatformInfo(bool isMacOS) : IPlatformInfo
 {
     public bool IsMacOS { get; } = isMacOS;

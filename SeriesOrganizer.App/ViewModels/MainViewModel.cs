@@ -31,6 +31,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     private readonly IMessageService messages;
     private readonly IWindowService windows;
     private readonly IPlatformInfo platform;
+    private readonly IDesktopIntegration desktop;
     private readonly ScanFunc scan;
     private readonly OrganizeFunc organize;
     private readonly Func<DateTime> clock;
@@ -48,7 +49,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
 
     public MainViewModel(AppServices services)
         : this(RequireServices(services).Settings, services.Registry, services.Localization, services.FolderPicker,
-            services.Messages, services.Windows, services.Platform)
+            services.Messages, services.Windows, services.Platform, services.DesktopIntegration)
     {
     }
 
@@ -61,6 +62,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         IMessageService messages,
         IWindowService windows,
         IPlatformInfo platform,
+        IDesktopIntegration desktop,
         ScanFunc? scan = null,
         OrganizeFunc? organize = null,
         Func<DateTime>? clock = null)
@@ -72,6 +74,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         ArgumentNullException.ThrowIfNull(messages);
         ArgumentNullException.ThrowIfNull(windows);
         ArgumentNullException.ThrowIfNull(platform);
+        ArgumentNullException.ThrowIfNull(desktop);
 
         this.settings = settings;
         this.registry = registry;
@@ -80,6 +83,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         this.messages = messages;
         this.windows = windows;
         this.platform = platform;
+        this.desktop = desktop;
         this.scan = scan ?? EpisodeScanner.Scan;
         this.organize = organize ?? LibraryOrganizer.Organize;
         this.clock = clock ?? (() => DateTime.Now);
@@ -97,6 +101,8 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         BrowseTargetCommand = new AsyncRelayCommand(BrowseTargetAsync, () => !IsBusy);
         ManageSeriesCommand = new AsyncRelayCommand(ManageSeriesAsync, () => !IsBusy);
         SettingsCommand = new AsyncRelayCommand(SettingsAsync, () => !IsBusy);
+        RegisterAppCommand = new AsyncRelayCommand(RegisterAppAsync, () => CanRegisterApp);
+        UnregisterAppCommand = new AsyncRelayCommand(UnregisterAppAsync, () => CanUnregisterApp);
         ExitCommand = new RelayCommand(windows.CloseMainWindow);
 
         registry.Changed += OnRegistryChanged;
@@ -122,8 +128,21 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     /// <summary>Opens the modal Settings window.</summary>
     public IAsyncRelayCommand SettingsCommand { get; }
 
+    /// <summary>Creates or refreshes the desktop launcher entry (Setup menu).</summary>
+    public IAsyncRelayCommand RegisterAppCommand { get; }
+
+    /// <summary>Removes the desktop launcher entry (Setup menu); only available while one exists.</summary>
+    public IAsyncRelayCommand UnregisterAppCommand { get; }
+
     /// <summary>Closes the main window through <see cref="IWindowService"/>.</summary>
     public IRelayCommand ExitCommand { get; }
+
+    /// <summary>Whether the Setup menu is shown: only where desktop registration is supported (Linux, not sandboxed).</summary>
+    public bool ShowSetupMenu => desktop.IsSupported;
+
+    private bool CanRegisterApp => !IsBusy && desktop.IsSupported;
+
+    private bool CanUnregisterApp => !IsBusy && desktop.IsRegistered;
 
     /// <summary>False on macOS, where the generated application menu already provides Quit.</summary>
     public bool ShowExitMenuItem => !platform.IsMacOS;
@@ -421,6 +440,40 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     private Task ShowUnrecognizedAsync() =>
         CanShowUnrecognized ? windows.ShowUnrecognizedAsync(unrecognized) : Task.CompletedTask;
 
+    private async Task RegisterAppAsync()
+    {
+        if (!CanRegisterApp)
+        {
+            return;
+        }
+
+        var result = desktop.Register();
+        UnregisterAppCommand.NotifyCanExecuteChanged();
+        await messages.ShowAsync(
+            localization.Format("Setup_Title"),
+            result.Success
+                ? localization.Format("Setup_Registered", result.EntryPath ?? string.Empty)
+                : localization.Format("Setup_RegisterFailed", result.Error ?? string.Empty),
+            localization.Format("Common_Ok"));
+    }
+
+    private async Task UnregisterAppAsync()
+    {
+        if (!CanUnregisterApp)
+        {
+            return;
+        }
+
+        var result = desktop.Unregister();
+        UnregisterAppCommand.NotifyCanExecuteChanged();
+        await messages.ShowAsync(
+            localization.Format("Setup_Title"),
+            result.Success
+                ? localization.Format("Setup_Unregistered")
+                : localization.Format("Setup_UnregisterFailed", result.Error ?? string.Empty),
+            localization.Format("Common_Ok"));
+    }
+
     private Task SettingsAsync() => IsBusy ? Task.CompletedTask : windows.ShowSettingsAsync();
 
     private async Task ManageSeriesAsync()
@@ -490,5 +543,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         BrowseTargetCommand.NotifyCanExecuteChanged();
         ManageSeriesCommand.NotifyCanExecuteChanged();
         SettingsCommand.NotifyCanExecuteChanged();
+        RegisterAppCommand.NotifyCanExecuteChanged();
+        UnregisterAppCommand.NotifyCanExecuteChanged();
     }
 }

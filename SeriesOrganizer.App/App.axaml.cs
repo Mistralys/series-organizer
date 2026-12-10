@@ -27,6 +27,9 @@ public partial class App : Application
             var window = new MainWindow { DataContext = new MainViewModel(services) };
             services.WindowHost.MainWindow = window;
             desktop.MainWindow = window;
+
+            Program.InstanceGuard?.StartListening(
+                () => Avalonia.Threading.Dispatcher.UIThread.Post(services.WindowHost.BringToFront));
         }
 
         base.OnFrameworkInitializationCompleted();

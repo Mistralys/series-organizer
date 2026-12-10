@@ -149,4 +149,16 @@ Supprimer quand même tous les dossiers listés ?</value></data>
   <data name="Settings_SaveFailed" xml:space="preserve"><value>Les paramètres n'ont pas pu être enregistrés. La modification reste valable jusqu'à la fermeture de l'application.</value></data>
   <data name="Settings_FileUnreadable" xml:space="preserve"><value>Le fichier de paramètres n'a pas pu être lu, les paramètres par défaut sont donc utilisés.</value></data>
   <data name="Settings_Close" xml:space="preserve"><value>Fermer</value></data>
+  <data name="Menu_Setup" xml:space="preserve"><value>Configuration</value></data>
+  <data name="Menu_Setup_Register" xml:space="preserve"><value>Ajouter au menu des applications</value></data>
+  <data name="Menu_Setup_Unregister" xml:space="preserve"><value>Retirer du menu des applications</value></data>
+  <data name="Setup_Title" xml:space="preserve"><value>Configuration</value></data>
+  <data name="Setup_Registered" xml:space="preserve"><value>Series Organizer a été ajouté au menu des applications. Le rechercher, puis l’épingler au dock ou à la barre des tâches.
+
+Lanceur : {0}
+
+Si l’application est déplacée, utiliser de nouveau cet élément de menu pour mettre à jour le lanceur.</value></data>
+  <data name="Setup_RegisterFailed" xml:space="preserve"><value>Le lanceur n’a pas pu être créé : {0}</value></data>
+  <data name="Setup_Unregistered" xml:space="preserve"><value>Series Organizer a été retiré du menu des applications.</value></data>
+  <data name="Setup_UnregisterFailed" xml:space="preserve"><value>Le lanceur n’a pas pu être retiré : {0}</value></data>
 </root>

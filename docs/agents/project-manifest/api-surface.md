@@ -71,9 +71,9 @@ A map of what each type is for and where it lives. Signatures, parameters and me
 
 | Type | Role |
 |---|---|
-| `Program` | Entry point; `BuildAvaloniaApp` configures the Avalonia app builder (platform detection, trace logging). |
+| `Program` | Entry point; takes the single-instance lock before Avalonia starts (a second launch notifies the first and exits; `SERIESORGANIZER_ALLOW_MULTIPLE=1` disables the guard). `BuildAvaloniaApp` configures the Avalonia app builder (platform detection, trace logging). |
 | `App` | Loads the theme styles, applies the stored theme, registers the four secondary windows with the window service and creates the main window. Exposes the services statically as `App.Services`. |
-| `AppServices` | The composition root; holds every long-lived service. `Create` accepts an optional `AppPaths` so tests can redirect storage, and an optional `osCulture` provider (passed to `LocalizationService`) so tests can pin the language without writing settings. Also assigns `LocalizationService.Current`. |
+| `AppServices` | The composition root; holds every long-lived service, including `DesktopIntegration`. `Create` accepts an optional `AppPaths` so tests can redirect storage, and an optional `osCulture` provider (passed to `LocalizationService`) so tests can pin the language without writing settings. Also assigns `LocalizationService.Current`. |
 
 ### Services (`Services/`)
 
@@ -85,6 +85,9 @@ A map of what each type is for and where it lives. Signatures, parameters and me
 | `IWindowService` / `AvaloniaWindowService` | Opens the Series and Unrecognized windows non-modally and the Cleanup, Copy and Settings windows modally, closes the main window, and shows generic dialogs by view-model type. Factories are registered by `WindowKind` or view-model type. |
 | `WindowHost`, `WindowKind` | Holds the main window (owner of dialogs and storage provider) and enumerates the openable windows. |
 | `IPlatformInfo` / `PlatformInfo` | Platform facts for view models; currently only whether the OS is macOS. |
+| `IDesktopIntegration` / `LinuxDesktopIntegration` / `UnsupportedDesktopIntegration` | Registers the running app as a per-user Linux launcher (Setup menu). `IsSupported`, `IsRegistered`, `Register()` and `Unregister()` return a `DesktopRegistrationResult` (success, entry path, error text) and never throw for I/O failures. `LinuxDesktopIntegration` takes the executable path, the XDG data home and an icon-stream factory, so tests use a temporary directory; it writes `applications/series-organizer.desktop` and `icons/hicolor/256x256/apps/series-organizer.png` atomically. `CreateForCurrentProcess` yields the unsupported variant off Linux, under Flatpak (`FLATPAK_ID`) or Snap (`SNAP`), and when started through the `dotnet` host; it prefers `APPIMAGE` over `Environment.ProcessPath`. |
+| `SingleInstanceGuard` | One running instance per user. `TryAcquire` takes an exclusive lock on a file (released by the OS on exit or crash; fails open, returning true, when the file cannot be created). A refused instance calls `NotifyExisting`, which sends one byte over a per-user named pipe (name derived from the lock path); the first instance's `StartListening` callback runs once per request on a background thread. Avalonia-free. `WindowHost.BringToFront` restores and activates the topmost owned window or the main window. |
+| `DesktopEntry` | Static, pure: builds the Desktop Entry text and applies the spec's escaping (`EscapeString`, `EscapeExec`: quoted `Exec`, `%` doubled). Rejects control characters. |
 | `ThemeService` | Maps `ThemeMode` to an Avalonia theme variant, applies it at start-up, and `SetTheme` applies a new mode in memory then persists it, returning whether the settings were saved. Used by the Settings window. |
 
 ### Localization (`Localization/`)
@@ -101,7 +104,7 @@ A map of what each type is for and where it lives. Signatures, parameters and me
 | Type | Role |
 |---|---|
 | `ViewModelBase` | Base class over `ObservableObject`. |
-| `MainViewModel` | Root and target folder (persisted on change), scan, organize, and the entry points for copy, cleanup, series and unrecognized. Command availability derives from busy state, scan state and folder values. Reports load issues of the settings and series files once at start-up. Rescans after organize, and after the series list changed. |
+| `MainViewModel` | Root and target folder (persisted on change), scan, organize, and the entry points for copy, cleanup, series and unrecognized. Command availability derives from busy state, scan state and folder values. Exposes `RegisterAppCommand` / `UnregisterAppCommand` and `ShowSetupMenu` for the Setup menu (flow 10). Reports load issues of the settings and series files once at start-up. Rescans after organize, and after the series list changed. |
 | `SeriesViewModel`, `SeriesRow` | Series list sorted by name, add with validation, delete, import and export. Reloads whenever the registry changes. |
 | `CleanupViewModel`, `CleanupRow` | Searches the last root folder for empty folders, flags those holding protected files, deletes all with one confirmation when any flagged folder exists. |
 | `CopyViewModel` | Mirrors the target library to a chosen folder with progress. One command starts the copy and cancels a running one. Clears a stored destination that no longer exists. |

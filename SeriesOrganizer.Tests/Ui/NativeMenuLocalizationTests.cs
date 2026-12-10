@@ -20,15 +20,15 @@ public class NativeMenuLocalizationTests
         window.Show();
         var menu = NativeMenu.GetMenu(window)!;
 
-        Assert.Equal(new[] { "File", "Settings...", "Exit", "Series", "Manage Series" }, Headers(menu));
+        Assert.Equal(new[] { "File", "Settings...", "Exit", "Setup", "Add to Application Menu", "Remove from Application Menu", "Series", "Manage Series" }, Headers(menu));
 
         harness.Localization.SetLanguage("de");
 
-        Assert.Equal(new[] { "DE:File", "DE:Settings...", "DE:Exit", "DE:Series", "DE:Manage Series" }, Headers(menu));
+        Assert.Equal(new[] { "DE:File", "DE:Settings...", "DE:Exit", "DE:Setup", "DE:Add to Application Menu", "DE:Remove from Application Menu", "DE:Series", "DE:Manage Series" }, Headers(menu));
 
         harness.Localization.SetLanguage("en");
 
-        Assert.Equal(new[] { "File", "Settings...", "Exit", "Series", "Manage Series" }, Headers(menu));
+        Assert.Equal(new[] { "File", "Settings...", "Exit", "Setup", "Add to Application Menu", "Remove from Application Menu", "Series", "Manage Series" }, Headers(menu));
     }
 
     [AvaloniaFact]
@@ -42,5 +42,29 @@ public class NativeMenuLocalizationTests
 
         Assert.True(items.Single(i => i.Header == "Settings...").IsVisible);
         Assert.False(items.Single(i => i.Header == "Exit").IsVisible);
+    }
+
+    [AvaloniaFact]
+    public void Setup_menu_is_hidden_where_desktop_registration_is_unsupported()
+    {
+        using var temp = new TempDirectory();
+        var harness = new MainHarness(temp, desktop: new FakeDesktopIntegration(isSupported: false));
+        var window = harness.CreateWindow();
+        window.Show();
+        var setup = NativeMenu.GetMenu(window)!.Items.OfType<NativeMenuItem>().Single(i => i.Header == "Setup");
+
+        Assert.False(setup.IsVisible);
+    }
+
+    [AvaloniaFact]
+    public void Setup_menu_is_visible_where_desktop_registration_is_supported()
+    {
+        using var temp = new TempDirectory();
+        var harness = new MainHarness(temp);
+        var window = harness.CreateWindow();
+        window.Show();
+        var setup = NativeMenu.GetMenu(window)!.Items.OfType<NativeMenuItem>().Single(i => i.Header == "Setup");
+
+        Assert.True(setup.IsVisible);
     }
 }

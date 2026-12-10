@@ -107,15 +107,15 @@ public class RealCatalogTests
             m.Items.OfType<NativeMenuItem>()
                 .SelectMany(top => new[] { top.Header }.Concat(top.Menu!.Items.OfType<NativeMenuItem>().Select(i => i.Header)));
 
-        Assert.Equal(new[] { "File", "Settings...", "Exit", "Series", "Manage Series" }, Headers(menu));
+        Assert.Equal(new[] { "File", "Settings...", "Exit", "Setup", "Add to Application Menu", "Remove from Application Menu", "Series", "Manage Series" }, Headers(menu));
 
         harness.Localization.SetLanguage("fr");
 
-        Assert.Equal(new[] { "Fichier", "Paramètres...", "Quitter", "Séries", "Gérer les séries" }, Headers(menu));
+        Assert.Equal(new[] { "Fichier", "Paramètres...", "Quitter", "Configuration", "Ajouter au menu des applications", "Retirer du menu des applications", "Séries", "Gérer les séries" }, Headers(menu));
 
         harness.Localization.SetLanguage("en");
 
-        Assert.Equal(new[] { "File", "Settings...", "Exit", "Series", "Manage Series" }, Headers(menu));
+        Assert.Equal(new[] { "File", "Settings...", "Exit", "Setup", "Add to Application Menu", "Remove from Application Menu", "Series", "Manage Series" }, Headers(menu));
     }
 
     [AvaloniaFact]

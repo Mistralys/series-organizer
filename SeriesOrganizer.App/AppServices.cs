@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Platform;
 using SeriesOrganizer.App.Localization;
 using SeriesOrganizer.App.Services;
 using SeriesOrganizer.Core.Storage;
@@ -10,7 +11,8 @@ public sealed class AppServices
 {
     private AppServices(AppPaths paths, SettingsStore settings, SeriesRegistry registry, ThemeService theme,
         WindowHost windowHost, IFolderPicker folderPicker, IFilePicker filePicker, IMessageService messages,
-        AvaloniaWindowService windows, IPlatformInfo platform, LocalizationService localization)
+        AvaloniaWindowService windows, IPlatformInfo platform, LocalizationService localization,
+        IDesktopIntegration desktopIntegration)
     {
         Paths = paths;
         Settings = settings;
@@ -23,6 +25,7 @@ public sealed class AppServices
         Windows = windows;
         Platform = platform;
         Localization = localization;
+        DesktopIntegration = desktopIntegration;
     }
 
     public AppPaths Paths { get; }
@@ -46,6 +49,8 @@ public sealed class AppServices
     public IPlatformInfo Platform { get; }
 
     public LocalizationService Localization { get; }
+
+    public IDesktopIntegration DesktopIntegration { get; }
 
     /// <param name="application">The running application, whose theme variant is driven by the theme service.</param>
     /// <param name="paths">Configuration locations; defaults to the per-user application data directory.</param>
@@ -72,6 +77,8 @@ public sealed class AppServices
             new AvaloniaMessageService(host),
             new AvaloniaWindowService(host),
             new PlatformInfo(),
-            localization);
+            localization,
+            LinuxDesktopIntegration.CreateForCurrentProcess(
+                () => AssetLoader.Open(new Uri("avares://SeriesOrganizer/Assets/series-organizer.png"))));
     }
 }

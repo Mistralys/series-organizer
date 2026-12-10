@@ -36,7 +36,7 @@ series-organizer/
 │   ├── app.manifest                 # Windows application manifest
 │   ├── Assets/                      # Window icon (png) and executable icon (ico), embedded as Avalonia resources
 │   ├── Localization/                # LocalizationService, LanguageCatalog (languages and plural rules), {loc:T} markup extension, Strings.resx (English), Strings.de.resx, Strings.fr.resx
-│   ├── Services/                    # Service interfaces and their Avalonia implementations, ThemeService, WindowHost
+│   ├── Services/                    # Service interfaces and their Avalonia implementations, ThemeService, WindowHost, desktop integration (IDesktopIntegration, LinuxDesktopIntegration, DesktopEntry), SingleInstanceGuard
 │   ├── ViewModels/                  # One view model per window (including SettingsViewModel) plus ViewModelBase
 │   └── Views/                       # .axaml windows with code-behind (including SettingsWindow); MessageDialog
 │
@@ -44,6 +44,7 @@ series-organizer/
     ├── Core/                        # Core logic and storage tests
     ├── ViewModels/                  # View model tests against fake services (including SettingsViewModelTests)
     ├── Localization/                # Service behaviour, live switching, resource completeness, de/fr translation completeness, real-catalog de/fr strings and live switching (`RealCatalogTests`), `Localization` collection
+    ├── Services/                    # Desktop entry builder, Linux desktop integration and single-instance guard tests (temporary data home)
     ├── Ui/                          # Headless window, dialog, theme, native-menu, settings window and layout-fit tests
     ├── Build/                       # Repository hygiene tests (solution, CI, README terms)
     ├── TestSupport/                 # Temp directory helper, fakes, per-window harnesses, `SettingsHarness` (provokes real settings save and load failures)

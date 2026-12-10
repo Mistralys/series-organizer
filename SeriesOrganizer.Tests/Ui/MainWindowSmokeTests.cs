@@ -97,13 +97,17 @@ public class MainWindowSmokeTests
         Assert.NotNull(menu);
 
         var topLevel = menu!.Items.OfType<NativeMenuItem>().ToList();
-        Assert.Equal(new[] { "File", "Series" }, topLevel.Select(i => i.Header));
+        Assert.Equal(new[] { "File", "Setup", "Series" }, topLevel.Select(i => i.Header));
 
         var fileItems = topLevel[0].Menu!.Items.OfType<NativeMenuItem>().ToList();
         Assert.Equal(2, fileItems.Count);
         var settings = fileItems[0];
         var exit = fileItems[1];
-        var manage = Assert.Single(topLevel[1].Menu!.Items.OfType<NativeMenuItem>());
+        var setupItems = topLevel[1].Menu!.Items.OfType<NativeMenuItem>().ToList();
+        Assert.Equal(2, setupItems.Count);
+        Assert.Same(harness.ViewModel.RegisterAppCommand, setupItems[0].Command);
+        Assert.Same(harness.ViewModel.UnregisterAppCommand, setupItems[1].Command);
+        var manage = Assert.Single(topLevel[2].Menu!.Items.OfType<NativeMenuItem>());
         Assert.Equal("Exit", exit.Header);
         Assert.Equal("Manage Series", manage.Header);
         Assert.Same(harness.ViewModel.SettingsCommand, settings.Command);

@@ -20,6 +20,16 @@
           </NativeMenu>
         </NativeMenuItem.Menu>
       </NativeMenuItem>
+      <NativeMenuItem Header="{loc:T Menu_Setup}" IsVisible="{Binding ShowSetupMenu}">
+        <NativeMenuItem.Menu>
+          <NativeMenu>
+            <NativeMenuItem Header="{loc:T Menu_Setup_Register}"
+                            Command="{Binding RegisterAppCommand}" />
+            <NativeMenuItem Header="{loc:T Menu_Setup_Unregister}"
+                            Command="{Binding UnregisterAppCommand}" />
+          </NativeMenu>
+        </NativeMenuItem.Menu>
+      </NativeMenuItem>
       <NativeMenuItem Header="{loc:T Menu_Series}">
         <NativeMenuItem.Menu>
           <NativeMenu>

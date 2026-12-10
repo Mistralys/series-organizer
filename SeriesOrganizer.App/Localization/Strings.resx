@@ -149,4 +149,16 @@ Delete all listed folders anyway?</value></data>
   <data name="Settings_SaveFailed" xml:space="preserve"><value>The settings could not be saved. The change applies until you close the application.</value></data>
   <data name="Settings_FileUnreadable" xml:space="preserve"><value>The settings file could not be read, so default settings are in use.</value></data>
   <data name="Settings_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Menu_Setup" xml:space="preserve"><value>Setup</value></data>
+  <data name="Menu_Setup_Register" xml:space="preserve"><value>Add to Application Menu</value></data>
+  <data name="Menu_Setup_Unregister" xml:space="preserve"><value>Remove from Application Menu</value></data>
+  <data name="Setup_Title" xml:space="preserve"><value>Setup</value></data>
+  <data name="Setup_Registered" xml:space="preserve"><value>Series Organizer was added to the application menu. Search for it there, then pin it to the dock or taskbar.
+
+Launcher: {0}
+
+If you move the application, use this menu item again to update the launcher.</value></data>
+  <data name="Setup_RegisterFailed" xml:space="preserve"><value>The launcher could not be created: {0}</value></data>
+  <data name="Setup_Unregistered" xml:space="preserve"><value>Series Organizer was removed from the application menu.</value></data>
+  <data name="Setup_UnregisterFailed" xml:space="preserve"><value>The launcher could not be removed: {0}</value></data>
 </root>
