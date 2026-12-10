@@ -14,10 +14,14 @@ series-organizer/
 ├── menu.cmd / menu.sh               # Developer menu: build, run and test (Debug/Release)
 ├── dev-changelog.md                 # Developer changelog
 ├── Design/                          # Icon source artwork
-├── docs/agents/
-│   ├── project-manifest/            # This manifest
-│   ├── plans/                       # Plan documents (working material)
-│   └── implementation-history/      # Archived plans and syntheses
+├── docs/
+│   ├── user-guide.md                # User guide: install, first launch and usage of each window
+│   ├── configuration.md             # Reference for settings.json, series.json and environment variables
+│   ├── development.md               # Developer guide: build, test, CI and release
+│   └── agents/
+│       ├── project-manifest/            # This manifest
+│       ├── plans/                       # Plan documents (working material)
+│       └── implementation-history/      # Archived plans and syntheses
 │
 ├── SeriesOrganizer.Core/            # UI-free library
 │   ├── CoreAssembly.cs              # Marker type to reference the assembly (tests)

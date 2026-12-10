@@ -17,10 +17,11 @@ docs/agents/project-manifest/
 |---|---|
 | [README.md](docs/agents/project-manifest/README.md) | Project overview, purpose, and manifest index. |
 | [tech-stack.md](docs/agents/project-manifest/tech-stack.md) | Runtime, framework, libraries, architectural patterns, and build tooling. |
-| [file-tree.md](docs/agents/project-manifest/file-tree.md) | Annotated directory structure of the entire project. |
-| [api-surface.md](docs/agents/project-manifest/api-surface.md) | Type map of Core types, app services and view models: roles and caller-relevant behaviour. |
+| [file-tree.md](docs/agents/project-manifest/file-tree.md) | Annotated directory structure of the three projects, including the user-facing documents under `docs/`. |
+| [api-surface.md](docs/agents/project-manifest/api-surface.md) | Type map: what each Core type, app service and view model is responsible for, and which file defines it. Signatures live in the code. |
 | [data-flows.md](docs/agents/project-manifest/data-flows.md) | Key interaction paths through the system (scan, organize, cleanup, copy, series management, series import/export). |
 | [constraints.md](docs/agents/project-manifest/constraints.md) | Established rules, conventions, and non-obvious gotchas. |
+| [curation-log.md](docs/agents/project-manifest/curation-log.md) | Standing decisions about how the manifest is arranged, plus the dated trail of curation passes. Written by the Manifest Curator only. |
 
 ### Quick Start Workflow
 
@@ -30,6 +31,8 @@ docs/agents/project-manifest/
 4. **Reference** `docs/agents/project-manifest/api-surface.md` — look up class and method signatures on demand.
 5. **Reference** `docs/agents/project-manifest/data-flows.md` — understand how the key workflows are sequenced.
 6. **Reference** `docs/agents/project-manifest/file-tree.md` — locate files without scanning the filesystem.
+
+User-facing documents (user guide, configuration reference, development guide) sit under `docs/`, beside the `agents/` directory that holds the manifest. They are not part of the manifest; `file-tree.md` lists them.
 
 ---
 
@@ -60,10 +63,10 @@ When you make a code change, update these manifest documents to prevent drift:
 
 Before touching the filesystem, consult the manifest:
 
-- **Finding a file?** Check `file-tree.md` first. Every source file is listed and annotated.
-- **Looking up a method signature?** Check `api-surface.md` first. All public APIs are documented.
-- **Understanding a user workflow?** Check `data-flows.md` first. All key flows are fully sequenced.
-- **Checking platform or persistence constraints?** Check `constraints.md` first. All gotchas are catalogued.
+- **Finding a file?** Check `file-tree.md` first.
+- **Looking up what a type does?** Check `api-surface.md` first, then read the code for signatures.
+- **Understanding a user workflow?** Check `data-flows.md` first.
+- **Checking platform or persistence constraints?** Check `constraints.md` first.
 - **Unsure about a pattern or dependency?** Check `tech-stack.md` first.
 - **Only then** open source files to read implementation details or make edits.
 
@@ -77,7 +80,7 @@ Before touching the filesystem, consult the manifest:
 | Manifest / code conflict | Trust the manifest; flag the code for review | MUST |
 | Missing documentation | Flag the gap; do not invent facts | MUST |
 | Untested code path | Add a test in `SeriesOrganizer.Tests`; Core logic and view models must be covered | SHOULD |
-| New feature requires tests | Add tests to `SeriesOrganizer.Tests` (xUnit v3, headless Avalonia); run `dotnet test -c Release` | MUST |
+| New feature requires tests | Add tests to `SeriesOrganizer.Tests`; run `dotnet test -c Release` | MUST |
 | Delimiter or reserved characters in a series name | Reject via `SeriesValidator`; names must be valid portable directory names | MUST |
 | `SeriesRegistry` needed | Use the injected instance (constructed over `AppPaths`); there is no singleton | MUST |
 | After mutating `SeriesRegistry` | Nothing to call; `Add`/`Remove` save automatically and roll back on failure | MUST |
@@ -85,7 +88,7 @@ Before touching the filesystem, consult the manifest:
 | Cross-platform portability requested | Supported: Windows, Linux and macOS; keep changes OS-neutral and CI green on all three | MUST |
 | Cleanup operation | Respect the protected-extension safeguard; never delete files matching `CleanupProtectedExtensions` | MUST |
 | New user-visible text | Add the key to `Strings.resx` and to the German and French catalogs (`Strings.de.resx`, `Strings.fr.resx`); do not hard-code UI strings | MUST |
-| `xunit.v3` or `global.json` test runner | Keep the `xunit.v3` 3.2.2 pin and the Microsoft.Testing.Platform runner setting | MUST |
+| `xunit.v3` or `global.json` test runner | Keep the `xunit.v3` package version and the Microsoft.Testing.Platform runner setting as the manifest describes them | MUST |
 | File organize operation | Confirm with user before running — moves are irreversible without manual undo | MUST |
 
 ---

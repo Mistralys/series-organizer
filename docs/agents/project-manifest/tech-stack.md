@@ -28,7 +28,7 @@ Versions are centrally managed in `Directory.Packages.props` (`ManagePackageVers
 | `Avalonia.Controls.DataGrid` | App | Tabular lists in all windows; its Fluent theme is included explicitly from `App.axaml` |
 | `CommunityToolkit.Mvvm` | App | `ObservableObject`, `AsyncRelayCommand`, `RelayCommand` |
 | `Avalonia.Headless.XUnit` | Tests | Headless window tests (`[AvaloniaFact]`) |
-| `xunit.v3`, `xunit.runner.visualstudio`, `Microsoft.NET.Test.Sdk` | Tests | Test framework and runner |
+| `xunit.v3`, `xunit.runner.visualstudio`, `Microsoft.NET.Test.Sdk` | Tests | Test framework and runner ; `xunit.v3` is deliberately held at 3.2.2 for compatibility with `Avalonia.Headless.XUnit` (see `constraints.md`, Testing) |
 
 Core has no third-party dependencies; it uses `System.Text.Json` from the framework. The app has no dependency-injection container and no image or media libraries.
 

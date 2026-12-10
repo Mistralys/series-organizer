@@ -1,67 +1,56 @@
 # Series Organizer
 
-> Stop manually sorting TV downloads. Series Organizer scans a folder, recognizes every episode by filename, and moves each file into the right series and season subfolder — automatically.
+Sort your downloaded TV episodes into a tidy `Series Name/S01/` library, on Windows, Linux or macOS.
 
-## What It Does
+## Series Organizer
 
-Series Organizer is a cross-platform (Windows, Linux, macOS) desktop app for anyone who maintains a local TV library. Point it at a folder full of downloaded episodes, click **Scan**, and it maps every recognized file to a series and season using filename pattern matching. Click **Organize** and the files are moved into a clean `Show Name/S01/` folder structure. A persistent series registry — with support for name aliases — means the app learns your library over time.
+Series Organizer is a desktop app for anyone who keeps a local TV library. Point it at a folder of downloads and it recognizes each episode by its file name, using a list of series and aliases that you maintain. Then it moves the files into series and season folders in your library.
 
 ## Features
 
-- **One-click episode detection** — scans any folder recursively and identifies TV episodes by matching filenames against a registry of known series aliases.
-- **Automatic season folders** — moves recognized files into `TargetFolder/Series Name/Sxx/` without any manual input.
-- **Series registry with aliases** — maintain a list of known series and alternate name spellings so even oddly-named files get recognized.
-- **Unrecognized file review** — files that don't match any known series are listed separately so nothing is silently dropped.
-- **Empty folder cleanup** — after organizing, scan the source folder for leftover empty directories and delete them in one pass.
-- **Library mirroring** — copy your organized library to a second location (NAS, external drive) using a built-in progress-reporting copier.
-- **Series import/export** — share your series registry (names and aliases) as a file and import it on another machine.
-- **Dark mode by default** — the app starts in a dark theme; choose Dark, Light or System in the Settings window (File → Settings).
-- **English, German and French** — the interface language follows your system and can be changed in Settings; the change applies immediately.
-- **Progress copy** — the library copy shows progress and runs without blocking the window.
-- **Native macOS menu bar** — on macOS the app uses the system menu bar.
-- **Cleanup safeguard** — empty-folder cleanup never deletes executable-like files. The protected extensions default to `exe`, `dll`, `bat`, `cmd`, `com`, `ps1`, `sh`, `jar`, `appimage`, `dmg`, `pkg`, `deb`, `rpm` and `apk`; edit the list in the Settings window, or as `CleanupProtectedExtensions` (an array of extensions without dot) in `settings.json`, located in a `SeriesOrganizer` folder inside your user application-data directory.
-- **Remembers your folders** — source, target, and copy-to paths are saved per user and restored on next launch.
+- **Find episodes in messy folders** — scans a folder and its subfolders and matches video files to your known series.
+- **Season folders built for you** — recognized episodes are moved to `Series Name/Sxx/` inside your target folder, and existing files are never overwritten.
+- **Teach it your shows** — keep a series list with alternate names, so oddly named files still match.
+- **See what was missed** — files that match no series are listed for review.
+- **Clear out leftovers** — finds empty folders in the source folder and deletes them, while a configurable list of protected file types guards against removing non-media files.
+- **Mirror your library** — copies the library to a second location, such as a NAS or external drive, with a progress bar.
+- **Move your series list between machines** — export it to a file and import it elsewhere.
+- **Your language and look** — the interface is available in English, German and French, with Dark, Light and System themes (File → Settings).
+- **Picks up where you left off** — your source, target and copy folders are remembered.
 
 ## Requirements
 
-- **Windows, Linux or macOS** (published as self-contained binaries for `win-x64`, `linux-x64`, `osx-arm64` and `osx-x64`)
-- **.NET 10 SDK** (to build from source; see `global.json`)
+- Windows, Linux or macOS
+- [.NET 10 SDK](https://dotnet.microsoft.com/download) to build and run from source
 
 ## Quick Start
 
-**1. Build and run**
-
-```
+```bash
+git clone https://github.com/Mistralys/series-organizer.git
+cd series-organizer
 dotnet run --project SeriesOrganizer.App -c Release
 ```
 
-**Or use the developer menu** (`menu.sh` on Linux/macOS, `menu.cmd` on Windows) to build, run or test in Debug or Release from a numbered list.
+The Series Organizer window opens. Then:
 
-**2. Run the tests**
+1. Open **Series → Manage Series** and add the shows you want recognized, each with a name and an optional alias.
+2. Click **Browse...** next to **Root folder** and choose the folder holding your downloads.
+3. Click **1) Scan**. Recognized episodes are listed with their series, season and episode.
+4. Choose a **Target folder** and click **2) Organize**. The app moves the files and shows a summary. It does not ask for confirmation first and cannot undo a move.
+5. Optionally click **3) Copy...** to mirror the library, or **4) Clean up** to remove empty source folders.
 
-```
-dotnet test -c Release
-```
-
-**3. Organize your first batch** (in the running app)
-
-1. Click **Browse** and select the folder containing your downloaded episodes.
-2. Click **Manage Series** to add the series you want to recognize (name + any aliases).
-3. Click **Scan** — recognized episodes appear in the list with their detected series and season.
-4. Set your target library folder, then click **Organize** to move the files.
-5. Optionally click **Clean Up** to remove empty source folders, or **Copy Series** to mirror the library to another drive.
-
-## Unsigned binaries
-
-Release binaries are not code-signed. On macOS, Gatekeeper may block the first launch: run `xattr -d com.apple.quarantine <path-to-app>`. On Windows, SmartScreen may warn: choose **More info** -> **Run anyway**.
+Release binaries are not code-signed, so macOS Gatekeeper or Windows SmartScreen may warn on first launch. The [User Guide](docs/user-guide.md) covers downloads and the first-launch workarounds.
 
 ## Learn More
 
-| Document | Description |
+| Resource | Description |
 |----------|-------------|
-| [Project Overview](docs/agents/project-manifest/README.md) | Purpose, scope, and manifest index. |
-| [Tech Stack](docs/agents/project-manifest/tech-stack.md) | Runtime, libraries, architecture, and build tooling. |
-| [Data Flows](docs/agents/project-manifest/data-flows.md) | Step-by-step walkthrough of every user workflow. |
-| [API Surface](docs/agents/project-manifest/api-surface.md) | Public class and method signatures. |
-| [File Tree](docs/agents/project-manifest/file-tree.md) | Annotated project structure. |
-| [Constraints](docs/agents/project-manifest/constraints.md) | Platform limits, naming rules, and known gotchas. |
+| [User Guide](docs/user-guide.md) | Downloading release binaries, first launch, and how to use each feature. |
+| [Configuration](docs/configuration.md) | Settings and series files, defaults, and environment variables. |
+| [Development Guide](docs/development.md) | Building, testing, CI and the release process. |
+| [Project Overview](docs/agents/project-manifest/README.md) | Purpose, scope and an index of the project documentation. |
+| [Tech Stack](docs/agents/project-manifest/tech-stack.md) | Runtime, libraries, build, test and CI tooling. |
+| [Data Flows](docs/agents/project-manifest/data-flows.md) | Step-by-step walkthroughs of scan, organize, cleanup, copy and import/export. |
+| [Constraints](docs/agents/project-manifest/constraints.md) | Recognition rules, settings files, cleanup safeguards and known gotchas. |
+| [Changelog](dev-changelog.md) | What changed in each version. |
+| [License](LICENSE) | MIT License. |

@@ -124,6 +124,7 @@ A folder counts as empty when no video file and no preserved file (`MediaExtensi
 - `LayoutFitTests` measures every window except `MessageDialog` at its minimum width in en, de and fr. It is a weak guard (it catches only gross fixed-width overflow); real German and French rendering needs a human check.
 - Use `[AvaloniaFact]` for tests that need a window; the headless application is configured in `TestAssembly.cs`.
 - New user-visible behaviour in Core or a view model comes with tests; CI runs them on all three operating systems.
+- Keep `xunit.v3` pinned to the version in `Directory.Packages.props` (currently 3.2.2) and keep `"test": { "runner": "Microsoft.Testing.Platform" }` in `global.json`. Do not raise the pin as routine dependency upkeep: the 4.x line breaks test discovery in `Avalonia.Headless.XUnit` 12.2.1 (`MissingMethodException`), and the runner setting is what the .NET 10 SDK requires for `xunit.v3`. Raise the pin only together with a headless package that supports xunit.v3 4.x, after a green `dotnet test -c Release`.
 
 ## Build, CI and Distribution
 

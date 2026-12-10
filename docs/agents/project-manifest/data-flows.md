@@ -18,7 +18,7 @@ The results list shows name, season, episode, file name and prettified name per 
 
 ## 3. Organize
 
-1. `OrganizeCommand` is enabled when not busy, a scan has run, episodes exist and a target folder is set (`TargetFolder` is persisted like the root).
+1. `OrganizeCommand` is enabled when not busy, a scan has run, episodes exist and a target folder is set (`LastTargetFolder` is persisted like the root).
 2. `LibraryOrganizer.Organize` runs on a worker thread and moves each episode to `{target}/{Name}/S{nn}/{File}`, creating folders as needed. An existing target is skipped, a failing file is recorded as failed, and the run continues. Progress updates the status line.
 3. A result dialog shows the moved, skipped and failed counts and the first failures with their error text (the rest as "and N more").
 4. If a root folder is set, a fresh scan follows automatically; otherwise the results are cleared.
