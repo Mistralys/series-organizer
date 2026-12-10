@@ -7,6 +7,7 @@ The application was rebuilt from the ground up with every existing feature carri
 and it ships with a dark theme by default. Series lists can now be imported and exported,
 and ready-to-run downloads are published for each platform.
 
+- Series: Import now also reads the Series Manager's `series.json` (series names only).
 - App: Rebuilt as a cross-platform desktop app with full feature parity.
 - App: Dark theme is now the default.
 - App: The interface is available in English, German and French; the language follows the system by default.

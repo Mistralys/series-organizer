@@ -59,7 +59,7 @@ A map of what each type is for and where it lives. Signatures, parameters and me
 | `SettingsStore` | Loads `AppSettings` once and saves on request. Saving does nothing (returns false) after an unreadable load. Callers mutate `Settings` and call `Save()` themselves. |
 | `SeriesRegistry` | The injected, auto-saving list of known series, backed by `series.json`. `Add`, `AddRange` and `Remove` save immediately, roll back the in-memory change when saving throws, and raise `Changed`. Does not validate; callers use `SeriesValidator`. Nested `SeriesFile` and `SeriesEntry` define the document format. |
 | `SeriesValidator`, `SeriesValidationResult`, `SeriesValidationCode` | Validates a new name and alias against naming rules and the existing series. |
-| `SeriesListFile` | Static. `Export` writes the registry as a `series.json`-format file; `Import` validates every entry, adds the valid ones with a single save and returns an `ImportReport`. |
+| `SeriesListFile` | Static. `Export` writes the registry as a `series.json`-format file; `Import` (also accepts the Series Manager's bare-array `series.json`, names only) validates every entry, adds the valid ones with a single save and returns an `ImportReport`. |
 | `ImportReport`, `InvalidImportEntry` | Added names, skipped duplicates, skipped alias conflicts, invalid entries. |
 | `SeriesListFileException`, `SeriesListFileFailure` | Why a whole import file was unusable: missing, unreadable, malformed, unsupported version. |
 

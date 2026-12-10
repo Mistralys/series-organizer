@@ -5,6 +5,9 @@ namespace SeriesOrganizer.Core.Storage;
 /// <summary>
 /// Export and import of the series list. The format is the <c>series.json</c> document: a
 /// <c>version</c> and a <c>series</c> array of <c>{ name, aliases }</c>; unknown keys are preserved.
+/// Import also accepts the Series Manager's <c>series.json</c>: a bare array of objects of which only
+/// <c>name</c> is used. Its <c>tvdbAlias</c> is a TVDB URL slug, not a file-name alias, and setting it would
+/// replace the name fallback used for recognition, so it is ignored.
 /// </summary>
 public static class SeriesListFile
 {
@@ -31,6 +34,11 @@ public static class SeriesListFile
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
 
         var read = JsonFileStore<SeriesRegistry.SeriesFile>.TryRead(path);
+        if (read.Status == JsonReadStatus.Corrupt)
+        {
+            read = TryReadSeriesManagerList(path) ?? read;
+        }
+
         switch (read.Status)
         {
             case JsonReadStatus.Missing:
@@ -86,6 +94,34 @@ public static class SeriesListFile
         registry.AddRange(accepted, document.ExtensionData);
 
         return report;
+    }
+
+    /// <summary>
+    /// Reads the file as a Series Manager list (a bare JSON array). Returns null when it is not one, so the
+    /// caller keeps the original failure.
+    /// </summary>
+    private static JsonReadResult<SeriesRegistry.SeriesFile>? TryReadSeriesManagerList(string path)
+    {
+        var legacy = JsonFileStore<List<SeriesManagerEntry?>>.TryRead(path);
+        if (legacy.Status != JsonReadStatus.Ok)
+        {
+            return null;
+        }
+
+        var document = new SeriesRegistry.SeriesFile
+        {
+            Series = legacy.Value!
+                .Select(e => new SeriesRegistry.SeriesEntry { Name = e?.Name ?? string.Empty })
+                .ToList()
+        };
+
+        return new JsonReadResult<SeriesRegistry.SeriesFile>(JsonReadStatus.Ok, document);
+    }
+
+    /// <summary>The one field of a Series Manager entry that this tool uses; all other keys are ignored.</summary>
+    private sealed class SeriesManagerEntry
+    {
+        public string? Name { get; set; }
     }
 
     private static SeriesValidationResult Validate(string? name, IReadOnlyList<string> aliases, IReadOnlyList<KnownSeries> existing)

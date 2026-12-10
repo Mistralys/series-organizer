@@ -36,7 +36,7 @@ There is no confirmation before moving.
 ## 5. Series import and export
 
 - **Export:** the Export button asks `IFilePicker` for a target file (suggesting `series.json`) and `SeriesListFile.Export` writes the registry document atomically. A confirmation or an error message follows.
-- **Import:** the Import button asks `IFilePicker` for a file; `SeriesListFile.Import` reads it without modifying it, validates each entry with `SeriesValidator` (and each alias), adds the valid ones with a single save, and returns an `ImportReport`. The dialog shows counts of added, duplicate, alias-conflicting and invalid entries and lists the first names of each group. A missing, unreadable, malformed or wrong-version file is reported as one failure and nothing is added.
+- **Import:** the Import button asks `IFilePicker` for a file; `SeriesListFile.Import` reads it without modifying it, validates each entry with `SeriesValidator` (and each alias), adds the valid ones with a single save, and returns an `ImportReport`. The dialog shows counts of added, duplicate, alias-conflicting and invalid entries and lists the first names of each group. The Series Manager's `series.json` (a bare JSON array) is accepted too: only each entry's `name` is imported, with no aliases. A missing, unreadable, malformed or wrong-version file is reported as one failure and nothing is added.
 
 The exported file has the same format as `series.json`, so an export can also be copied into the config directory.
 
