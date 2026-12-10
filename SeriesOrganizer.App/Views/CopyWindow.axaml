@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:SeriesOrganizer.App.Localization"
+        xmlns:vm="using:SeriesOrganizer.App.ViewModels"
+        x:Class="SeriesOrganizer.App.Views.CopyWindow"
+        x:DataType="vm:CopyViewModel"
+        Title="{loc:T Copy_Title}"
+        Icon="avares://SeriesOrganizer/Assets/series-organizer.png"
+        Width="640" Height="360" MinWidth="480" MinHeight="300"
+        WindowStartupLocation="CenterOwner">
+  <Grid Margin="12" RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto" ColumnDefinitions="Auto,*,Auto"
+        RowSpacing="8" ColumnSpacing="8">
+    <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Text="{loc:T Copy_From}" />
+    <TextBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Name="FromBox" IsReadOnly="True"
+             Text="{Binding FromFolder, Mode=OneWay}" />
+
+    <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Text="{loc:T Copy_To}" />
+    <TextBox Grid.Row="1" Grid.Column="1" Name="CopyToBox" IsReadOnly="True"
+             Text="{Binding CopyToFolder, Mode=OneWay}" />
+    <Button Grid.Row="1" Grid.Column="2" Name="BrowseButton" Content="{loc:T Copy_Browse}"
+            Command="{Binding BrowseCommand}" />
+
+    <ProgressBar Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Name="CopyProgress"
+                 Minimum="0" Maximum="100" Value="{Binding ProgressValue}" />
+    <TextBlock Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Name="ProgressText"
+               TextWrapping="Wrap" Text="{Binding ProgressText}" />
+    <TextBlock Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3" Name="CurrentFileText"
+               Text="{Binding CurrentFile}" TextTrimming="CharacterEllipsis" />
+
+    <ScrollViewer Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3">
+      <TextBlock Name="StatusText" Text="{Binding StatusText}" TextWrapping="Wrap" />
+    </ScrollViewer>
+
+    <WrapPanel Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal"
+               HorizontalAlignment="Right" ItemSpacing="8" LineSpacing="8">
+      <Button Name="CopyButton" Content="{Binding CopyButtonText}" Command="{Binding CopyCommand}" />
+      <Button Name="CloseButton" Content="{loc:T Copy_Close}" Command="{Binding CloseCommand}" />
+    </WrapPanel>
+  </Grid>
+</Window>

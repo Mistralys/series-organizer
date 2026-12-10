@@ -18,8 +18,8 @@ docs/agents/project-manifest/
 | [README.md](docs/agents/project-manifest/README.md) | Project overview, purpose, and manifest index. |
 | [tech-stack.md](docs/agents/project-manifest/tech-stack.md) | Runtime, framework, libraries, architectural patterns, and build tooling. |
 | [file-tree.md](docs/agents/project-manifest/file-tree.md) | Annotated directory structure of the entire project. |
-| [api-surface.md](docs/agents/project-manifest/api-surface.md) | Public constructors, properties, and method signatures for every class. |
-| [data-flows.md](docs/agents/project-manifest/data-flows.md) | Key interaction paths through the system (scan, organize, cleanup, copy, series management). |
+| [api-surface.md](docs/agents/project-manifest/api-surface.md) | Type map of Core types, app services and view models: roles and caller-relevant behaviour. |
+| [data-flows.md](docs/agents/project-manifest/data-flows.md) | Key interaction paths through the system (scan, organize, cleanup, copy, series management, series import/export). |
 | [constraints.md](docs/agents/project-manifest/constraints.md) | Established rules, conventions, and non-obvious gotchas. |
 
 ### Quick Start Workflow
@@ -44,14 +44,15 @@ When you make a code change, update these manifest documents to prevent drift:
 | New file or directory added | `file-tree.md` |
 | File or directory moved or deleted | `file-tree.md` |
 | NuGet dependency added or removed | `tech-stack.md` |
-| New form added | `file-tree.md`, `api-surface.md`, `data-flows.md` |
-| New user-scoped setting added | `constraints.md` (settings persistence format section) |
-| Settings delimiter characters changed | `constraints.md` |
+| New view, view model or service added | `file-tree.md`, `api-surface.md`, `data-flows.md` |
+| New persisted setting or JSON key added | `constraints.md` (persistence section) |
+| Persistence file format or location changed | `constraints.md`, `data-flows.md` |
 | Episode recognition regex changed | `constraints.md`, `data-flows.md` |
-| VideoExtensions list changed | `api-surface.md` (`Program` class), `data-flows.md` |
-| Scan / Organize / Cleanup logic changed | `data-flows.md` |
+| `MediaExtensions` lists (video, preserved, protected) changed | `api-surface.md`, `constraints.md`, `data-flows.md`, `README.md` |
+| New localized string or language added (`Strings*.resx`, `LanguageCatalog`) | `constraints.md` (localization section), `api-surface.md`, `tech-stack.md` |
+| Scan / Organize / Cleanup / Copy / Import-Export logic changed | `data-flows.md` |
 | Architecture pattern changed | `tech-stack.md` |
-| Platform requirement changed | `constraints.md`, `tech-stack.md` |
+| Target OS, runtime identifier or CI change | `constraints.md`, `tech-stack.md`, `README.md` |
 
 ---
 
@@ -61,8 +62,8 @@ Before touching the filesystem, consult the manifest:
 
 - **Finding a file?** Check `file-tree.md` first. Every source file is listed and annotated.
 - **Looking up a method signature?** Check `api-surface.md` first. All public APIs are documented.
-- **Understanding a user workflow?** Check `data-flows.md` first. All six key flows are fully sequenced.
-- **Checking platform or delimiter constraints?** Check `constraints.md` first. All gotchas are catalogued.
+- **Understanding a user workflow?** Check `data-flows.md` first. All key flows are fully sequenced.
+- **Checking platform or persistence constraints?** Check `constraints.md` first. All gotchas are catalogued.
 - **Unsure about a pattern or dependency?** Check `tech-stack.md` first.
 - **Only then** open source files to read implementation details or make edits.
 
@@ -75,14 +76,16 @@ Before touching the filesystem, consult the manifest:
 | Ambiguous requirement | Use the most restrictive interpretation | MUST |
 | Manifest / code conflict | Trust the manifest; flag the code for review | MUST |
 | Missing documentation | Flag the gap; do not invent facts | MUST |
-| Untested code path | Note the absence of tests; recommend adding one if risk is high | SHOULD |
-| New feature requires tests | Note that there is no test project; recommend creating one | SHOULD |
-| Delimiter characters (`\|` or `;`) found in a series name or alias | Reject the input; these characters corrupt `Settings.Default.series_names` | MUST |
-| `SeriesRegistry` needed | Always use `SeriesRegistry.GetInstance()`; never construct it directly | MUST |
-| After mutating `SeriesRegistry` | Call `Save()` explicitly; there is no automatic dirty-tracking | MUST |
-| File I/O on large directories | Warn that all I/O is synchronous on the UI thread; blocking will freeze the UI | SHOULD |
-| Cross-platform portability requested | Reject or flag: the application is Windows-only (WinForms + `robocopy` dependency) | MUST |
-| `packages.config` target framework | Do not change the `net452` target attribute without testing ObjectListView rendering | MUST |
+| Untested code path | Add a test in `SeriesOrganizer.Tests`; Core logic and view models must be covered | SHOULD |
+| New feature requires tests | Add tests to `SeriesOrganizer.Tests` (xUnit v3, headless Avalonia); run `dotnet test -c Release` | MUST |
+| Delimiter or reserved characters in a series name | Reject via `SeriesValidator`; names must be valid portable directory names | MUST |
+| `SeriesRegistry` needed | Use the injected instance (constructed over `AppPaths`); there is no singleton | MUST |
+| After mutating `SeriesRegistry` | Nothing to call; `Add`/`Remove` save automatically and roll back on failure | MUST |
+| File I/O in Core | Use `Path.Combine`/`Path.GetRelativePath`; no backslash literals, shell-outs or UI references in `SeriesOrganizer.Core` | MUST |
+| Cross-platform portability requested | Supported: Windows, Linux and macOS; keep changes OS-neutral and CI green on all three | MUST |
+| Cleanup operation | Respect the protected-extension safeguard; never delete files matching `CleanupProtectedExtensions` | MUST |
+| New user-visible text | Add the key to `Strings.resx` and to the German and French catalogs (`Strings.de.resx`, `Strings.fr.resx`); do not hard-code UI strings | MUST |
+| `xunit.v3` or `global.json` test runner | Keep the `xunit.v3` 3.2.2 pin and the Microsoft.Testing.Platform runner setting | MUST |
 | File organize operation | Confirm with user before running — moves are irreversible without manual undo | MUST |
 
 ---
@@ -92,15 +95,14 @@ Before touching the filesystem, consult the manifest:
 | Property | Value |
 |---|---|
 | Language | C# |
-| Runtime | .NET Framework 4.7.2 |
-| Output type | WinExe (Windows GUI) |
-| UI framework | Windows Forms (WinForms) |
-| Architecture | Thin/fat form; singleton registry; synchronous UI-thread I/O |
-| Package manager | NuGet (classic `packages.config`) |
-| Key dependency | ObjectListView.Official 2.9.1 |
-| Build system | MSBuild / Visual Studio |
-| Solution file | `SeriesOrganizer.sln` |
-| Project file | `SeriesOrganizer/SeriesOrganizer.csproj` |
-| Test framework | None |
-| CI/CD | None |
-| Platform | Windows only |
+| Runtime | .NET 10 (`net10.0`, SDK pinned in `global.json`) |
+| Output type | WinExe (cross-platform desktop app; assembly `SeriesOrganizer`) |
+| UI framework | Avalonia 12 with CommunityToolkit.Mvvm |
+| Architecture | UI-free `SeriesOrganizer.Core` library; MVVM app; injected auto-saving registry; JSON persistence |
+| Package manager | NuGet, central management (`Directory.Packages.props`) |
+| Build system | `dotnet` CLI / MSBuild |
+| Solution file | `SeriesOrganizer.sln` (Core, App, Tests) |
+| Project files | `SeriesOrganizer.Core/`, `SeriesOrganizer.App/`, `SeriesOrganizer.Tests/` |
+| Test framework | xUnit v3 with Avalonia.Headless.XUnit |
+| CI/CD | GitHub Actions (`.github/workflows/ci.yml`): build and test on ubuntu, windows, macos; publish for win-x64, linux-x64, osx-arm64, osx-x64 |
+| Platform | Windows, Linux, macOS |

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+    <data name="App_Title" xml:space="preserve"><value>Series Organizer</value></data>
+  <data name="Menu_File" xml:space="preserve"><value>Fichier</value></data>
+  <data name="Menu_File_Exit" xml:space="preserve"><value>Quitter</value></data>
+  <data name="Menu_Series" xml:space="preserve"><value>Séries</value></data>
+  <data name="Menu_Series_Manage" xml:space="preserve"><value>Gérer les séries</value></data>
+  <data name="Main_RootFolder" xml:space="preserve"><value>Dossier racine</value></data>
+  <data name="Main_TargetFolder" xml:space="preserve"><value>Dossier cible</value></data>
+  <data name="Main_Browse" xml:space="preserve"><value>Parcourir...</value></data>
+  <data name="Main_Scan" xml:space="preserve"><value>1) Analyser</value></data>
+  <data name="Main_Organize" xml:space="preserve"><value>2) Organiser</value></data>
+  <data name="Main_Copy" xml:space="preserve"><value>3) Copier...</value></data>
+  <data name="Main_Cleanup" xml:space="preserve"><value>4) Nettoyer</value></data>
+  <data name="Main_ShowUnrecognized" xml:space="preserve"><value>Afficher les non reconnus...</value></data>
+  <data name="Main_Column_Name" xml:space="preserve"><value>Nom</value></data>
+  <data name="Main_Column_Season" xml:space="preserve"><value>Saison</value></data>
+  <data name="Main_Column_Episode" xml:space="preserve"><value>Épisode</value></data>
+  <data name="Main_Column_Filename" xml:space="preserve"><value>Nom du fichier</value></data>
+  <data name="Main_Column_Prettified" xml:space="preserve"><value>Nom nettoyé</value></data>
+  <data name="Status_Ready" xml:space="preserve"><value>Prêt.</value></data>
+  <data name="Status_EpisodesFound_One" xml:space="preserve"><value>{0} épisode trouvé dans {1}.</value></data>
+  <data name="Status_EpisodesFound_Other" xml:space="preserve"><value>{0} épisodes trouvés dans {1}.</value></data>
+  <data name="Status_UnrecognizedFiles_One" xml:space="preserve"><value>{0} fichier non reconnu.</value></data>
+  <data name="Status_UnrecognizedFiles_Other" xml:space="preserve"><value>{0} fichiers non reconnus.</value></data>
+  <data name="Status_ScanCompleted" xml:space="preserve"><value>Analyse terminée à {0}.</value></data>
+  <data name="Status_Scanning" xml:space="preserve"><value>Analyse en cours...</value></data>
+  <data name="Status_Organizing" xml:space="preserve"><value>Organisation en cours... {0} sur {1}</value></data>
+  <data name="Organize_Title" xml:space="preserve"><value>Organiser</value></data>
+  <data name="Organize_Summary" xml:space="preserve"><value>Déplacés : {0}
+Ignorés (cible existante) : {1}
+Échecs : {2}</value></data>
+  <data name="Organize_FailedLine" xml:space="preserve"><value>{0} : {1}</value></data>
+  <data name="Organize_MoreFailed" xml:space="preserve"><value>... et {0} de plus.</value></data>
+  <data name="Scan_Issue_Title" xml:space="preserve"><value>Analyse</value></data>
+  <data name="Scan_Issue_RootNotSpecified" xml:space="preserve"><value>Aucun dossier racine n'est sélectionné.</value></data>
+  <data name="Scan_Issue_RootNotFound" xml:space="preserve"><value>Le dossier racine n'existe pas : {0}</value></data>
+  <data name="Scan_Issue_EnumerationFailed" xml:space="preserve"><value>Le dossier racine n'a pas pu être lu entièrement : {0}</value></data>
+  <data name="Startup_Warning_Title" xml:space="preserve"><value>Avertissement</value></data>
+  <data name="Startup_Settings_Corrupt" xml:space="preserve"><value>Le fichier de paramètres était invalide et a été mis de côté ; les paramètres par défaut sont utilisés.</value></data>
+  <data name="Startup_Settings_Unreadable" xml:space="preserve"><value>Le fichier de paramètres n'a pas pu être lu ; les paramètres par défaut sont utilisés et le fichier ne sera pas écrasé.</value></data>
+  <data name="Startup_Series_Corrupt" xml:space="preserve"><value>La liste des séries était invalide et a été mise de côté ; la liste est vide.</value></data>
+  <data name="Startup_Series_Unreadable" xml:space="preserve"><value>La liste des séries n'a pas pu être lue ; elle est vide et le fichier ne sera pas écrasé.</value></data>
+  <data name="Common_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Series_Title" xml:space="preserve"><value>Séries</value></data>
+  <data name="Series_Column_Name" xml:space="preserve"><value>Nom</value></data>
+  <data name="Series_Column_Aliases" xml:space="preserve"><value>Alias</value></data>
+  <data name="Series_Field_Name" xml:space="preserve"><value>Nom*</value></data>
+  <data name="Series_Field_Aliases" xml:space="preserve"><value>Alias</value></data>
+  <data name="Series_Add" xml:space="preserve"><value>Ajouter</value></data>
+  <data name="Series_Delete" xml:space="preserve"><value>Supprimer la sélection</value></data>
+  <data name="Series_Import" xml:space="preserve"><value>Importer...</value></data>
+  <data name="Series_Export" xml:space="preserve"><value>Exporter...</value></data>
+  <data name="Series_FileType" xml:space="preserve"><value>Liste de séries (JSON)</value></data>
+  <data name="Series_Error_Title" xml:space="preserve"><value>Séries</value></data>
+  <data name="Series_Error_EmptyName" xml:space="preserve"><value>Veuillez saisir un nom de série.</value></data>
+  <data name="Series_Error_InvalidName" xml:space="preserve"><value>« {0} » ne peut pas être utilisé comme nom de série : il devient un nom de dossier et ne doit pas contenir \ / : * ? " &lt; &gt; | ni de caractères de contrôle, ni se terminer par un point ou une espace.</value></data>
+  <data name="Series_Error_DuplicateName" xml:space="preserve"><value>La série « {0} » existe déjà.</value></data>
+  <data name="Series_Error_AliasConflict" xml:space="preserve"><value>L'alias « {0} » est déjà utilisé par la série « {1} ».</value></data>
+  <data name="Series_Error_SaveFailed" xml:space="preserve"><value>La liste des séries n'a pas pu être enregistrée : {0}</value></data>
+  <data name="Series_Import_Title" xml:space="preserve"><value>Importer des séries</value></data>
+  <data name="Series_Import_PickTitle" xml:space="preserve"><value>Importer une liste de séries</value></data>
+  <data name="Series_Import_Summary" xml:space="preserve"><value>Ajoutées : {0}
+Ignorées (existent déjà) : {1}
+Ignorées (alias utilisé) : {2}
+Invalides : {3}</value></data>
+  <data name="Series_Import_DuplicatesLine" xml:space="preserve"><value>Existent déjà : {0}</value></data>
+  <data name="Series_Import_AliasConflictsLine" xml:space="preserve"><value>Alias utilisé : {0}</value></data>
+  <data name="Series_Import_InvalidLine" xml:space="preserve"><value>Entrées invalides : {0}</value></data>
+  <data name="Series_Import_More" xml:space="preserve"><value>{0} de plus</value></data>
+  <data name="Series_Import_Missing" xml:space="preserve"><value>Le fichier n'existe pas : {0}</value></data>
+  <data name="Series_Import_Unreadable" xml:space="preserve"><value>Le fichier n'a pas pu être lu : {0}</value></data>
+  <data name="Series_Import_Malformed" xml:space="preserve"><value>Le fichier n'est pas une liste de séries valide : {0}</value></data>
+  <data name="Series_Import_UnsupportedVersion" xml:space="preserve"><value>Le fichier a été écrit par une version plus récente et ne peut pas être importé : {0}</value></data>
+  <data name="Series_Export_Title" xml:space="preserve"><value>Exporter des séries</value></data>
+  <data name="Series_Export_PickTitle" xml:space="preserve"><value>Exporter la liste de séries</value></data>
+  <data name="Series_Export_Done" xml:space="preserve"><value>La liste de séries a été exportée vers {0}</value></data>
+  <data name="Series_Export_Failed" xml:space="preserve"><value>La liste de séries n'a pas pu être exportée : {0}</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="Cleanup_Title" xml:space="preserve"><value>Nettoyer les dossiers vides</value></data>
+  <data name="Cleanup_Column_Path" xml:space="preserve"><value>Chemin du dossier</value></data>
+  <data name="Cleanup_Column_Note" xml:space="preserve"><value>Remarque</value></data>
+  <data name="Cleanup_DeleteAll" xml:space="preserve"><value>Tout supprimer</value></data>
+  <data name="Cleanup_Note_More" xml:space="preserve"><value>+{0} de plus</value></data>
+  <data name="Cleanup_Status_Searching" xml:space="preserve"><value>Recherche des dossiers vides...</value></data>
+  <data name="Cleanup_Status_NoRoot" xml:space="preserve"><value>Aucun dossier racine n'est défini.</value></data>
+  <data name="Cleanup_Status_None" xml:space="preserve"><value>Aucun dossier vide trouvé.</value></data>
+  <data name="Cleanup_Status_Found_One" xml:space="preserve"><value>{0} dossier vide trouvé.</value></data>
+  <data name="Cleanup_Status_Found_Other" xml:space="preserve"><value>{0} dossiers vides trouvés.</value></data>
+  <data name="Cleanup_Status_Deleting" xml:space="preserve"><value>Suppression des dossiers...</value></data>
+  <data name="Cleanup_Result_Deleted_One" xml:space="preserve"><value>{0} dossier supprimé.</value></data>
+  <data name="Cleanup_Result_Deleted_Other" xml:space="preserve"><value>{0} dossiers supprimés.</value></data>
+  <data name="Cleanup_Result_Failed" xml:space="preserve"><value>Impossible de supprimer {0} : {1}</value></data>
+  <data name="Cleanup_Result_FailedMore" xml:space="preserve"><value>{0} dossiers de plus n'ont pas pu être supprimés.</value></data>
+  <data name="Cleanup_Confirm_Title" xml:space="preserve"><value>Supprimer les dossiers contenant des fichiers protégés</value></data>
+  <data name="Cleanup_Confirm_Message" xml:space="preserve"><value>Certains dossiers contiennent des fichiers protégés qui seront supprimés avec eux :
+
+{0}
+
+Supprimer quand même tous les dossiers listés ?</value></data>
+  <data name="Cleanup_Confirm_Folder" xml:space="preserve"><value>{0} : {1}</value></data>
+  <data name="Cleanup_Confirm_MoreFolders" xml:space="preserve"><value>+{0} dossiers de plus</value></data>
+  <data name="Cleanup_Confirm_Delete" xml:space="preserve"><value>Supprimer tous les dossiers</value></data>
+  <data name="Unrecognized_Title" xml:space="preserve"><value>Fichiers non reconnus dans le dossier</value></data>
+  <data name="Unrecognized_Column_Name" xml:space="preserve"><value>Nom du fichier</value></data>
+  <data name="Unrecognized_Column_Path" xml:space="preserve"><value>Chemin</value></data>
+  <data name="Copy_Title" xml:space="preserve"><value>Copier des séries</value></data>
+  <data name="Copy_From" xml:space="preserve"><value>De</value></data>
+  <data name="Copy_To" xml:space="preserve"><value>Copier vers</value></data>
+  <data name="Copy_Browse" xml:space="preserve"><value>Parcourir...</value></data>
+  <data name="Copy_PickTitle" xml:space="preserve"><value>Sélectionner le dossier de destination</value></data>
+  <data name="Copy_Now" xml:space="preserve"><value>Copier maintenant</value></data>
+  <data name="Copy_Close" xml:space="preserve"><value>Fermer</value></data>
+  <data name="Copy_Status_Running" xml:space="preserve"><value>Copie en cours...</value></data>
+  <data name="Copy_Status_Cancelled" xml:space="preserve"><value>Copie annulée.</value></data>
+  <data name="Copy_Status_Failed" xml:space="preserve"><value>La copie a échoué : {0}</value></data>
+  <data name="Copy_Progress" xml:space="preserve"><value>{0} sur {1} fichiers ({2} sur {3})</value></data>
+  <data name="Copy_Result_Summary" xml:space="preserve"><value>Copie terminée : {0} copiés, {1} ignorés, {2} en échec.</value></data>
+  <data name="Copy_Result_Error" xml:space="preserve"><value>{0} : {1}</value></data>
+  <data name="Copy_Result_ErrorsMore" xml:space="preserve"><value>{0} erreurs de plus.</value></data>
+  <data name="Copy_Issue_SourceNotSpecified" xml:space="preserve"><value>Aucun dossier de bibliothèque n'est défini.</value></data>
+  <data name="Copy_Issue_SourceNotFound" xml:space="preserve"><value>Le dossier de bibliothèque n'existe pas.</value></data>
+  <data name="Copy_Issue_DestinationNotSpecified" xml:space="preserve"><value>Choisissez un dossier de destination.</value></data>
+  <data name="Copy_Issue_DestinationInsideSource" xml:space="preserve"><value>La destination ne peut pas être le dossier de bibliothèque ni se trouver dedans.</value></data>
+  <data name="Menu_File_Settings" xml:space="preserve"><value>Paramètres...</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="Settings_Language_Label" xml:space="preserve"><value>Langue</value></data>
+  <data name="Settings_Language_Automatic" xml:space="preserve"><value>Automatique (langue du système)</value></data>
+  <data name="Settings_Theme_Label" xml:space="preserve"><value>Thème</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Sombre</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Clair</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Système</value></data>
+  <data name="Settings_Extensions_Heading" xml:space="preserve"><value>Extensions de fichier protégées</value></data>
+  <data name="Settings_Extensions_Help" xml:space="preserve"><value>Les fichiers ayant ces extensions ne sont jamais supprimés lors du nettoyage. Séparez les entrées par des virgules, des espaces ou des sauts de ligne.</value></data>
+  <data name="Settings_Extensions_Apply" xml:space="preserve"><value>Appliquer</value></data>
+  <data name="Settings_Extensions_Reset" xml:space="preserve"><value>Rétablir les valeurs par défaut</value></data>
+  <data name="Settings_Extensions_UsingDefaults" xml:space="preserve"><value>La liste par défaut intégrée est utilisée.</value></data>
+  <data name="Settings_Extensions_Invalid_One" xml:space="preserve"><value>{0} entrée n'est pas une extension valide : {1}</value></data>
+  <data name="Settings_Extensions_Invalid_Other" xml:space="preserve"><value>{0} entrées ne sont pas des extensions valides : {1}</value></data>
+  <data name="Settings_Extensions_Saved_One" xml:space="preserve"><value>Enregistré : {0} extension protégée.</value></data>
+  <data name="Settings_Extensions_Saved_Other" xml:space="preserve"><value>Enregistré : {0} extensions protégées.</value></data>
+  <data name="Settings_Extensions_EmptyConfirm_Title" xml:space="preserve"><value>Supprimer toute protection ?</value></data>
+  <data name="Settings_Extensions_EmptyConfirm_Message" xml:space="preserve"><value>La liste est vide, le nettoyage ne protégera donc plus aucun fichier selon son extension. Appliquer une liste vide ?</value></data>
+  <data name="Settings_Extensions_EmptyConfirm_Confirm" xml:space="preserve"><value>Appliquer la liste vide</value></data>
+  <data name="Settings_SaveFailed" xml:space="preserve"><value>Les paramètres n'ont pas pu être enregistrés. La modification reste valable jusqu'à la fermeture de l'application.</value></data>
+  <data name="Settings_FileUnreadable" xml:space="preserve"><value>Le fichier de paramètres n'a pas pu être lu, les paramètres par défaut sont donc utilisés.</value></data>
+  <data name="Settings_Close" xml:space="preserve"><value>Fermer</value></data>
+</root>

@@ -1,0 +1,57 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:SeriesOrganizer.App.Localization"
+        xmlns:vm="using:SeriesOrganizer.App.ViewModels"
+        x:Class="SeriesOrganizer.App.Views.SettingsWindow"
+        x:DataType="vm:SettingsViewModel"
+        Title="{loc:T Settings_Title}"
+        Icon="avares://SeriesOrganizer/Assets/series-organizer.png"
+        Width="560" Height="480" MinWidth="440" MinHeight="400"
+        WindowStartupLocation="CenterOwner">
+  <Grid Margin="12" RowDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto" ColumnDefinitions="Auto,*"
+        RowSpacing="8" ColumnSpacing="8">
+    <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="180"
+               Text="{loc:T Settings_Language_Label}" />
+    <ComboBox Grid.Row="0" Grid.Column="1" Name="LanguageBox" HorizontalAlignment="Stretch"
+              ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}">
+      <ComboBox.ItemTemplate>
+        <DataTemplate x:DataType="vm:LanguageOption">
+          <TextBlock Text="{Binding Label}" />
+        </DataTemplate>
+      </ComboBox.ItemTemplate>
+    </ComboBox>
+
+    <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="180"
+               Text="{loc:T Settings_Theme_Label}" />
+    <ComboBox Grid.Row="1" Grid.Column="1" Name="ThemeBox" HorizontalAlignment="Stretch"
+              ItemsSource="{Binding Themes}" SelectedItem="{Binding SelectedTheme}">
+      <ComboBox.ItemTemplate>
+        <DataTemplate x:DataType="vm:ThemeOption">
+          <TextBlock Text="{Binding Label}" />
+        </DataTemplate>
+      </ComboBox.ItemTemplate>
+    </ComboBox>
+
+    <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" FontWeight="SemiBold" TextWrapping="Wrap"
+               Text="{loc:T Settings_Extensions_Heading}" />
+    <TextBlock Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" TextWrapping="Wrap"
+               Text="{loc:T Settings_Extensions_Help}" />
+    <TextBox Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Name="ExtensionsBox"
+             AcceptsReturn="True" TextWrapping="Wrap"
+             Text="{Binding ProtectedExtensionsText}" />
+
+    <WrapPanel Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
+      <Button Name="ApplyButton" Content="{loc:T Settings_Extensions_Apply}"
+              Command="{Binding ApplyExtensionsCommand}" />
+      <Button Name="ResetButton" Content="{loc:T Settings_Extensions_Reset}"
+              Command="{Binding ResetExtensionsCommand}" />
+    </WrapPanel>
+
+    <Grid Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+      <TextBlock Grid.Column="0" Name="StatusText" VerticalAlignment="Center" TextWrapping="Wrap"
+                 Text="{Binding StatusText}" />
+      <Button Grid.Column="1" Name="CloseButton" Content="{loc:T Settings_Close}"
+              Command="{Binding CloseCommand}" />
+    </Grid>
+  </Grid>
+</Window>

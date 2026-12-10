@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:SeriesOrganizer.App.Localization"
+        xmlns:vm="using:SeriesOrganizer.App.ViewModels"
+        x:Class="SeriesOrganizer.App.Views.CleanupWindow"
+        x:DataType="vm:CleanupViewModel"
+        Title="{loc:T Cleanup_Title}"
+        Icon="avares://SeriesOrganizer/Assets/series-organizer.png"
+        Width="720" Height="480" MinWidth="480" MinHeight="320"
+        WindowStartupLocation="CenterOwner">
+  <Grid Margin="12" RowDefinitions="*,Auto,Auto" RowSpacing="8">
+    <DataGrid Grid.Row="0" Name="FolderGrid" x:CompileBindings="False"
+              ItemsSource="{Binding Rows}"
+              AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+              CanUserSortColumns="False" CanUserResizeColumns="True"
+              GridLinesVisibility="Horizontal">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="{loc:T Cleanup_Column_Path}" Binding="{Binding RelativePath}" Width="2*" />
+        <DataGridTextColumn Header="{loc:T Cleanup_Column_Note}" Binding="{Binding Note}" Width="*" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <TextBlock Grid.Row="1" Name="StatusText" Text="{Binding StatusText}" TextWrapping="Wrap" />
+
+    <WrapPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" ItemSpacing="8" LineSpacing="8">
+      <Button Name="DeleteAllButton" Content="{loc:T Cleanup_DeleteAll}" Command="{Binding DeleteAllCommand}" />
+      <Button Name="CancelButton" Content="{loc:T Common_Cancel}" Command="{Binding CancelCommand}" />
+    </WrapPanel>
+  </Grid>
+</Window>
