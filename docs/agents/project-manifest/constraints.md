@@ -51,6 +51,7 @@ Settings and series are JSON files in `{ApplicationData}/SeriesOrganizer/` (`set
 - Compare names and aliases case-insensitively when checking for duplicates and alias conflicts. An empty alias means the lower-cased series name is the effective alias.
 - Match aliases case-insensitively and only on word boundaries (start or end of the text, or a space) in the normalised file name. Normalisation replaces dots with spaces and lower-cases; other separators such as `_` and `-` are not treated as spaces.
 - Resolve ambiguity by order: the first series in registry order, then the first alias in alias order, wins.
+- Import of a Series Manager list ignores `tvdbAlias`: it is a TVDB URL slug (hyphenated, sometimes a different title), and a configured alias replaces the lower-cased name fallback, so importing it would break recognition.
 - The Series window's add form takes a single alias. Several aliases per series exist only through import or by editing `series.json`.
 - Recognise an episode only from a whole token that matches `S<digits>E<digits>` (any case) or exactly three digits (first digit is the season, the last two the episode, so `101` is S1E01). Do not loosen the match to substrings.
 - Parse season and episode into 16-bit numbers; a token whose numbers do not fit is not an episode token. The first matching token wins; further matches stay in the trailing parts.
@@ -128,3 +129,4 @@ A folder counts as empty when no video file and no preserved file (`MediaExtensi
 - Never reference the deleted WinForms project in CI or scripts; a hygiene test checks the workflow.
 - Release binaries are unsigned and not notarised. Do not describe them as signed. Users on macOS may need `xattr -d com.apple.quarantine` on the first launch because Gatekeeper blocks unsigned downloads, and Windows SmartScreen may warn.
 - The macOS artefact is a bare executable, not an `.app` bundle.
+- On Linux the app renders in software (`Program.cs`, `X11PlatformOptions`): GPU rendering via XWayland crashed in the NVIDIA GL driver while resizing and left content at the old size. `SERIESORGANIZER_RENDERING=gpu` opts out.
