@@ -1,0 +1,21 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:SeriesOrganizer.App.Localization"
+        xmlns:vm="using:SeriesOrganizer.App.ViewModels"
+        x:Class="SeriesOrganizer.App.Views.UnrecognizedWindow"
+        x:DataType="vm:UnrecognizedViewModel"
+        Title="{loc:T Unrecognized_Title}"
+        Icon="avares://SeriesOrganizer/Assets/series-organizer.png"
+        Width="800" Height="480" MinWidth="480" MinHeight="320"
+        WindowStartupLocation="CenterOwner">
+  <DataGrid Margin="12" Name="FileGrid" x:CompileBindings="False"
+            ItemsSource="{Binding Rows}"
+            AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+            CanUserSortColumns="False" CanUserResizeColumns="True"
+            GridLinesVisibility="Horizontal">
+    <DataGrid.Columns>
+      <DataGridTextColumn Header="{loc:T Unrecognized_Column_Name}" Binding="{Binding Name}" Width="*" />
+      <DataGridTextColumn Header="{loc:T Unrecognized_Column_Path}" Binding="{Binding Path}" Width="2*" />
+    </DataGrid.Columns>
+  </DataGrid>
+</Window>

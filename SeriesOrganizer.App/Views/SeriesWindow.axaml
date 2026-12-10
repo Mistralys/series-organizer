@@ -1,0 +1,47 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:SeriesOrganizer.App.Localization"
+        xmlns:vm="using:SeriesOrganizer.App.ViewModels"
+        x:Class="SeriesOrganizer.App.Views.SeriesWindow"
+        x:DataType="vm:SeriesViewModel"
+        Title="{loc:T Series_Title}"
+        Icon="avares://SeriesOrganizer/Assets/series-organizer.png"
+        Width="640" Height="480" MinWidth="560" MinHeight="320"
+        WindowStartupLocation="CenterOwner">
+  <Grid Margin="12" RowDefinitions="Auto,*,Auto" RowSpacing="8">
+    <WrapPanel Grid.Row="0" Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
+      <Button Name="DeleteButton" Content="{loc:T Series_Delete}" Command="{Binding DeleteCommand}" />
+      <Button Name="ImportButton" Content="{loc:T Series_Import}" Command="{Binding ImportCommand}" />
+      <Button Name="ExportButton" Content="{loc:T Series_Export}" Command="{Binding ExportCommand}" />
+    </WrapPanel>
+
+    <DataGrid Grid.Row="1" Name="SeriesGrid" x:CompileBindings="False"
+              ItemsSource="{Binding Rows}" SelectedItem="{Binding SelectedRow, Mode=TwoWay}"
+              AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+              CanUserSortColumns="False" CanUserResizeColumns="True"
+              GridLinesVisibility="Horizontal">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="{loc:T Series_Column_Name}" Binding="{Binding Name}" Width="*" />
+        <DataGridTextColumn Header="{loc:T Series_Column_Aliases}" Binding="{Binding Aliases}" Width="2*" />
+      </DataGrid.Columns>
+    </DataGrid>
+
+    <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto,2*,Auto" ColumnSpacing="8">
+      <TextBlock Grid.Column="0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                 Text="{loc:T Series_Field_Name}" />
+      <TextBox Grid.Column="1" Name="NameBox" MinWidth="0" Text="{Binding Name}">
+        <TextBox.KeyBindings>
+          <KeyBinding Gesture="Enter" Command="{Binding AddCommand}" />
+        </TextBox.KeyBindings>
+      </TextBox>
+      <TextBlock Grid.Column="2" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                 Text="{loc:T Series_Field_Aliases}" />
+      <TextBox Grid.Column="3" Name="AliasesBox" MinWidth="0" Text="{Binding Aliases}">
+        <TextBox.KeyBindings>
+          <KeyBinding Gesture="Enter" Command="{Binding AddCommand}" />
+        </TextBox.KeyBindings>
+      </TextBox>
+      <Button Grid.Column="4" Name="AddButton" Content="{loc:T Series_Add}" Command="{Binding AddCommand}" />
+    </Grid>
+  </Grid>
+</Window>

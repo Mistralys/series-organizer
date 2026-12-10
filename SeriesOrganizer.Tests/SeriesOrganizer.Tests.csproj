@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>SeriesOrganizer.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Avalonia.Headless.XUnit" />
+    <Using Include="Xunit" />
+    <ProjectReference Include="..\SeriesOrganizer.Core\SeriesOrganizer.Core.csproj" />
+    <ProjectReference Include="..\SeriesOrganizer.App\SeriesOrganizer.App.csproj" />
+  </ItemGroup>
+</Project>

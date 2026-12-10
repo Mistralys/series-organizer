@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SeriesOrganizer.App.Views.MessageDialog"
+        Icon="avares://SeriesOrganizer/Assets/series-organizer.png"
+        SizeToContent="WidthAndHeight"
+        MinWidth="320" MaxWidth="560"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="20" Spacing="20">
+    <TextBlock Name="MessageText" TextWrapping="Wrap" MaxWidth="520" />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <Button Name="ConfirmButton" MinWidth="88" HorizontalContentAlignment="Center" />
+      <Button Name="CancelButton" MinWidth="88" HorizontalContentAlignment="Center" IsDefault="True" />
+    </StackPanel>
+  </StackPanel>
+</Window>
