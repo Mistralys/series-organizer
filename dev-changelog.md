@@ -1,44 +1,34 @@
 # Changelog
 
-## v2.0.0 - Cross-Platform Rebuild
+## v2.0.0 - Cross-Platform Rebuild (Breaking-L)
 
 **Series Organizer now runs on Windows, Linux and macOS (cross-platform rewrite).**
 The application was rebuilt from the ground up with every existing feature carried over,
 and it ships with a dark theme by default. Series lists can now be imported and exported,
 and ready-to-run downloads are published for each platform.
 
-- Series: Import now also reads the Series Manager's `series.json` (series names only).
 - App: Rebuilt as a cross-platform desktop app with full feature parity.
-- App: Dark theme is now the default.
-- App: The interface is available in English, German and French; the language follows the system by default.
-- Settings: Added a Settings window (File > Settings) for language, theme (Dark, Light, System) and the cleanup protected extensions; language and theme apply immediately.
-- Settings: A failed save of language or theme is reported in the window instead of being ignored; the choice then lasts for the session only.
-- Localization: Fixed French plural forms (0 is singular).
-- Series: Added import and export of the series list.
-- Core: Moved all scan, organize, cleanup and copy logic into a UI-free, tested library.
-- CI: Added automated builds and tests on Windows, Linux and macOS.
-- Release: Added single-file downloads for Windows, Linux and macOS (Intel and ARM).
-- Release: macOS builds are a bare executable, not an app bundle.
-- Release: Pushing a version tag (e.g. `2.0.0`) builds all platforms and publishes a GitHub release; its title and notes come from the topmost entry of this changelog.
-- Settings: Moved settings and series registry into per-user JSON files.
 - App: Retired the Windows-only WinForms app.
+- App: Dark theme is now the default.
+- App: Interface available in English, German and French, following the system language.
 - App: Native menu bar on macOS.
-- Copy: Files are copied by a built-in copier with progress display; `robocopy` is no longer needed.
-- Cleanup: Added a safeguard that protects files with certain extensions from deletion. The
-  list is the `CleanupProtectedExtensions` setting and can be changed in the Settings window
-  or in `settings.json`.
-- Docs: README gained an "Unsigned binaries" note (macOS Gatekeeper, Windows SmartScreen);
-  the project manifest and `AGENTS.md` describe the new solution.
-- Tests: Added repository hygiene tests (legacy project absent, CI runners and runtime identifiers).
-
-### Behaviour Changes
-
+- Settings: Added a Settings window for language, theme and cleanup protected extensions.
+- Settings: Failed saves of language or theme are reported instead of silently ignored.
+- Settings: Moved settings and series list into per-user JSON files.
+- Series: Added import and export of the series list, including Series Manager lists.
 - Series: Aliases are now matched case-insensitively.
-- Scan: Years in filenames are stripped token-aware, so only standalone year tokens are removed.
-- Scan: Out-of-range season and episode numbers are handled explicitly instead of overflowing.
-- Organize: A result summary is shown after organizing.
-- Cleanup: Symbolic links are never followed or removed as folders.
 - Series: The old series list is not migrated; see Breaking Changes.
+- Release: Added single-file downloads for Windows, Linux and macOS (Intel and ARM).
+- Release: Version tags now build all platforms and publish a GitHub release.
+- Release: macOS builds are a bare executable, not an app bundle.
+- Copy: Files are copied by a built-in copier with progress display.
+- Cleanup: Added a safeguard that protects files with certain extensions from deletion.
+- Cleanup: Symbolic links are never followed or removed as folders.
+- Scan: Years in filenames are stripped token-aware, so only standalone years are removed.
+- Scan: Out-of-range season and episode numbers are handled instead of overflowing.
+- Organize: A result summary is shown after organizing.
+- Localization: Fixed French plural forms (0 is singular).
+- Docs: Added an "Unsigned binaries" note to the README.
 
 ### Breaking Changes
 
