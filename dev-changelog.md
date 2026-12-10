@@ -19,6 +19,7 @@ and ready-to-run downloads are published for each platform.
 - CI: Added automated builds and tests on Windows, Linux and macOS.
 - Release: Added single-file downloads for Windows, Linux and macOS (Intel and ARM).
 - Release: macOS builds are a bare executable, not an app bundle.
+- Release: Pushing a version tag (e.g. `2.0.0`) builds all platforms and publishes a GitHub release; its title and notes come from the topmost entry of this changelog.
 - Settings: Moved settings and series registry into per-user JSON files.
 - App: Retired the Windows-only WinForms app.
 - App: Native menu bar on macOS.

@@ -9,6 +9,7 @@ series-organizer/
 ├── Directory.Packages.props         # Central NuGet package versions
 ├── global.json                      # SDK pin and test runner selection
 ├── .github/workflows/ci.yml         # build-test (3 OSes) and publish (4 runtime identifiers)
+├── .github/workflows/release.yml    # On version tag: build, package and create the GitHub release from the changelog
 ├── README.md / AGENTS.md / CLAUDE.md
 ├── menu.cmd / menu.sh               # Developer menu: build, run and test (Debug/Release)
 ├── dev-changelog.md                 # Developer changelog

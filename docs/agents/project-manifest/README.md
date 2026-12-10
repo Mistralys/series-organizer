@@ -25,5 +25,5 @@ Canonical source of truth for AI agent sessions. Every section document is trace
 - `SeriesOrganizer.App` — the Avalonia application: views, view models, services, localization.
 - `SeriesOrganizer.Tests` — xUnit v3 tests for Core, view models, localization and headless UI.
 
-**CI:** `.github/workflows/ci.yml` builds and tests on Ubuntu, Windows and macOS, then publishes self-contained single-file binaries for four runtime identifiers. See [tech-stack.md](tech-stack.md).  
+**CI:** `.github/workflows/ci.yml` builds and tests on Ubuntu, Windows and macOS, then publishes self-contained single-file binaries for four runtime identifiers. `.github/workflows/release.yml` creates a GitHub release with binaries when a version tag is pushed. See [tech-stack.md](tech-stack.md).  
 **Distribution:** Binaries are unsigned; see [constraints.md](constraints.md).

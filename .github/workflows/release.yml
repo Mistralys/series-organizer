@@ -1,0 +1,149 @@
+name: Release
+
+# Runs when a version tag (e.g. 2.0.0; a leading "v" is tolerated) is pushed. The release title and body come from the
+# topmost version entry of dev-changelog.md, whose heading must read "## v{VERSION} - {TITLE}".
+
+on:
+  push:
+    tags:
+      - '[0-9]*'
+      - 'v[0-9]*'
+
+permissions:
+  contents: read
+
+jobs:
+  notes:
+    name: release notes
+    runs-on: ubuntu-latest
+    outputs:
+      title: ${{ steps.extract.outputs.title }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract title and body of the topmost changelog entry
+        id: extract
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          heading=$(grep -m1 '^## ' dev-changelog.md)
+          version=$(printf '%s' "$heading" | sed -E 's/^## +([^ ]+).*/\1/')
+          title=$(printf '%s' "$heading" | sed -E 's/^## +[^ ]+ +- +//')
+
+          # The changelog heading carries a "v" prefix; tags usually do not. Compare without it.
+          if [ "${version#v}" != "${TAG#v}" ]; then
+            echo "::error::Tag '$TAG' does not match the topmost changelog version '$version'."
+            exit 1
+          fi
+          if printf '%s' "$heading" | grep -qi 'WIP'; then
+            echo "::error::The topmost changelog entry is still marked WIP: $heading"
+            exit 1
+          fi
+          if [ "$title" = "$heading" ] || [ -z "$title" ]; then
+            title="$TAG"
+          fi
+
+          # Everything between the first and the second level-2 heading.
+          awk '/^## /{n++; next} n==1' dev-changelog.md > release-notes.md
+          if ! grep -q '[^[:space:]]' release-notes.md; then
+            echo "::error::The topmost changelog entry has no body."
+            exit 1
+          fi
+
+          echo "title=$title" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-notes
+          path: release-notes.md
+          if-no-files-found: error
+
+  build-test:
+    name: build-test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet build -c Release
+      - run: dotnet test -c Release --no-build
+
+  publish:
+    name: publish (${{ matrix.rid }})
+    needs: [notes, build-test]
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rid: win-x64
+            os: windows-latest
+          - rid: linux-x64
+            os: ubuntu-latest
+          - rid: osx-arm64
+            os: macos-latest
+          - rid: osx-x64
+            os: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Publish (self-contained, single file, no trimming, no AOT)
+        shell: bash
+        run: >
+          dotnet publish SeriesOrganizer.App -c Release -r ${{ matrix.rid }}
+          --self-contained -p:PublishSingleFile=true -p:PublishTrimmed=false -p:PublishAot=false
+          -o publish/${{ matrix.rid }}
+      - name: Package (zip on Windows, tar.gz elsewhere to keep the executable bit)
+        shell: bash
+        env:
+          TAG: ${{ github.ref_name }}
+          RID: ${{ matrix.rid }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          name="SeriesOrganizer-${TAG}-${RID}"
+          if [ "$RID" = "win-x64" ]; then
+            (cd "publish/$RID" && 7z a -tzip "$GITHUB_WORKSPACE/dist/$name.zip" .)
+          else
+            tar -czf "dist/$name.tar.gz" -C "publish/$RID" .
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-${{ matrix.rid }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    name: create GitHub release
+    needs: [notes, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-notes
+          path: notes
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: package-*
+          path: dist
+          merge-multiple: true
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          TITLE: ${{ needs.notes.outputs.title }}
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" dist/* \
+            --verify-tag \
+            --title "$TITLE" \
+            --notes-file notes/release-notes.md
