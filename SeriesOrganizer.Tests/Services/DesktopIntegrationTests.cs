@@ -36,6 +36,16 @@ public class DesktopEntryTests
         Assert.Throws<ArgumentException>(() => DesktopEntry.EscapeString("a\nb"));
         Assert.Throws<ArgumentException>(() => DesktopEntry.EscapeExec("/a\tb"));
     }
+
+    [Fact]
+    public void Builds_entry_with_backslash_paths()
+    {
+        var text = DesktopEntry.Build("Series Organizer", @"C:\app dir\SeriesOrganizer", @"C:\app dir", @"C:\icons\so.png", "SeriesOrganizer");
+
+        Assert.Contains("Exec=\"C:\\\\\\\\app dir\\\\\\\\SeriesOrganizer\"\n", text);
+        Assert.Contains("Path=C:\\\\app dir\n", text);
+        Assert.Contains("Icon=C:\\\\icons\\\\so.png\n", text);
+    }
 }
 
 public class LinuxDesktopIntegrationTests
@@ -59,9 +69,9 @@ public class LinuxDesktopIntegrationTests
         Assert.Equal(new byte[] { 1, 2, 3, 4 }, File.ReadAllBytes(integration.IconPath));
 
         var text = File.ReadAllText(integration.EntryPath);
-        Assert.Contains($"Exec=\"{Path.Combine(temp.Path, "app dir", "SeriesOrganizer")}\"", text);
-        Assert.Contains($"Path={Path.Combine(temp.Path, "app dir")}", text);
-        Assert.Contains($"Icon={integration.IconPath}", text);
+        Assert.Contains($"Exec={DesktopEntry.EscapeExec(Path.Combine(temp.Path, "app dir", "SeriesOrganizer"))}\n", text);
+        Assert.Contains($"Path={DesktopEntry.EscapeString(Path.Combine(temp.Path, "app dir"))}\n", text);
+        Assert.Contains($"Icon={DesktopEntry.EscapeString(integration.IconPath)}\n", text);
         Assert.Empty(Directory.GetFiles(temp.Path, "*.tmp", SearchOption.AllDirectories));
     }
 
@@ -69,15 +79,17 @@ public class LinuxDesktopIntegrationTests
     public void Register_again_overwrites_for_a_moved_executable()
     {
         using var temp = new TempDirectory();
-        var first = new LinuxDesktopIntegration("/old/SeriesOrganizer", temp.Path, Icon);
-        var second = new LinuxDesktopIntegration("/new/SeriesOrganizer", temp.Path, Icon);
+        var oldPath = Path.Combine(temp.Path, "old", "SeriesOrganizer");
+        var newPath = Path.Combine(temp.Path, "new", "SeriesOrganizer");
+        var first = new LinuxDesktopIntegration(oldPath, temp.Path, Icon);
+        var second = new LinuxDesktopIntegration(newPath, temp.Path, Icon);
 
-        first.Register();
+        Assert.True(first.Register().Success);
         Assert.True(second.Register().Success);
 
         var text = File.ReadAllText(second.EntryPath);
-        Assert.Contains("/new/SeriesOrganizer", text);
-        Assert.DoesNotContain("/old/", text);
+        Assert.Contains($"Exec={DesktopEntry.EscapeExec(newPath)}\n", text);
+        Assert.DoesNotContain($"Exec={DesktopEntry.EscapeExec(oldPath)}\n", text);
     }
 
     [Fact]
